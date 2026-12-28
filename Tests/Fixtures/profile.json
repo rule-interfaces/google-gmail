@@ -1,0 +1,176 @@
+{
+  "namespace": "Google.Gmail",
+  "module": "Google Gmail",
+  "root": "/gmail/v1",
+  "spelling": {
+    "verb": ":"
+  },
+  "steps": {
+    "/gmail/v1/users/{userId}": "user",
+    "/gmail/v1/users/{userId}/drafts/{id}": "draft",
+    "/gmail/v1/users/{userId}/labels/{id}": "label",
+    "/gmail/v1/users/{userId}/messages/{id}": "message",
+    "/gmail/v1/users/{userId}/threads/{id}": "thread",
+    "/gmail/v1/users/{userId}/settings/filters/{id}": "filter",
+    "/gmail/v1/users/{userId}/settings/delegates/{delegateEmail}": "delegate",
+    "/gmail/v1/users/{userId}/settings/forwardingAddresses/{forwardingEmail}": "forwardingAddress",
+    "/gmail/v1/users/{userId}/settings/sendAs/{sendAsEmail}": "alias",
+    "/gmail/v1/users/{userId}/settings/sendAs/{sendAsEmail}/smimeInfo/{id}": "smimeConfig",
+    "/gmail/v1/users/{userId}/messages/{id}/attachments/{attachmentId}": "attachment",
+    "/gmail/v1/users/{userId}/settings/cse/identities/{cseEmailAddress}": "identity",
+    "/gmail/v1/users/{userId}/settings/cse/keypairs/{keyPairId}": "keypair"
+  },
+  "corrections": {
+    "paths": {
+      "/gmail/v1/users/{userId}/messages/{messageId}/attachments/{id}": null,
+      "/gmail/v1/users/{userId}/messages/{id}/attachments/{attachmentId}": {
+        "get": {
+          "description": "Gets the specified message attachment.",
+          "operationId": "gmail.users.messages.attachments.get",
+          "parameters": [
+            {
+              "name": "attachmentId",
+              "in": "path",
+              "description": "The ID of the attachment.",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "id",
+              "in": "path",
+              "description": "The ID of the message containing the attachment.",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "userId",
+              "in": "path",
+              "description": "The user's email address. The special value `me` can be used to indicate the authenticated user.",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "default": "me"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/MessagePartBody"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "oauth2": [
+                "https://mail.google.com/"
+              ]
+            },
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/gmail.addons.current.message.action"
+              ]
+            },
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/gmail.addons.current.message.readonly"
+              ]
+            },
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/gmail.messages"
+              ]
+            },
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/gmail.messages.readonly"
+              ]
+            },
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/gmail.modify"
+              ]
+            },
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/gmail.readonly"
+              ]
+            }
+          ],
+          "x-lists": false
+        }
+      },
+      "/gmail/v1/users/{userId}/settings/cse/identities/{emailAddress}": null,
+      "/gmail/v1/users/{userId}/settings/cse/identities/{cseEmailAddress}": {
+        "patch": {
+          "description": "Associates a different key pair with an existing client-side encryption identity. The updated key pair must validate against Google's [S/MIME certificate profiles](https://support.google.com/a/answer/7300887). For administrators managing identities and keypairs for users in their organization, requests require authorization with a [service account](https://developers.google.com/identity/protocols/OAuth2ServiceAccount) that has [domain-wide delegation authority](https://developers.google.com/identity/protocols/OAuth2ServiceAccount#delegatingauthority) to impersonate users with the `https://www.googleapis.com/auth/gmail.settings.basic` scope. For users managing their own identities and keypairs, requests require [hardware key encryption](https://support.google.com/a/answer/14153163) turned on and configured.",
+          "operationId": "gmail.users.settings.cse.identities.patch",
+          "parameters": [
+            {
+              "name": "cseEmailAddress",
+              "in": "path",
+              "description": "The email address of the client-side encryption identity to update.",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "userId",
+              "in": "path",
+              "description": "The requester's primary email address. To indicate the authenticated user, you can use the special value `me`.",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "default": "me"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CseIdentity"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/CseIdentity"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/gmail.settings.basic"
+              ]
+            },
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/gmail.settings.sharing"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}
