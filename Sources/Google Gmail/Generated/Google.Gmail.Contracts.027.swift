@@ -16,8 +16,16 @@ extension GoogleGmailContracts.API.Users.Settings.Cse {
     public struct Identities: Identities.Interface, Sendable {
         public protocol Interface {
             func list(userId: String, _ query: GoogleGmailContracts.API.Users.Settings.Cse.Identities.Request.ListQuery) async throws(Google.Gmail.Failure) -> Google.Gmail.ListCseIdentitiesResponse
-            func create(userId: String, _ request: GoogleGmailContracts.API.Users.Settings.Cse.Identities.Request.Create) async throws(Google.Gmail.Failure) -> Google.Gmail.CseIdentity
-            func get(userId: String, cseEmailAddress: String) async throws(Google.Gmail.Failure) -> Google.Gmail.CseIdentity
+            func create(
+                userId: String,
+                _ query: GoogleGmailContracts.API.Users.Settings.Cse.Identities.Request.CreateQuery,
+                _ request: GoogleGmailContracts.API.Users.Settings.Cse.Identities.Request.Create
+            ) async throws(Google.Gmail.Failure) -> Google.Gmail.CseIdentity
+            func get(
+                userId: String,
+                cseEmailAddress: String,
+                _ query: GoogleGmailContracts.API.Users.Settings.Cse.Identities.Request.GetQuery
+            ) async throws(Google.Gmail.Failure) -> Google.Gmail.CseIdentity
             func update(
                 userId: String,
                 cseEmailAddress: String,
@@ -48,6 +56,7 @@ extension GoogleGmailContracts.API.Users.Settings.Cse.Identities.Create: HTTP.Op
         "gmail/v1/users"
         \.userId
         "settings/cse/identities"
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Settings.Cse.Identities.Request.CreateQuery.self)
         HTTP.Body.json(GoogleGmailContracts.API.Users.Settings.Cse.Identities.Request.Create.self)
     }
 }
@@ -60,6 +69,7 @@ extension GoogleGmailContracts.API.Users.Settings.Cse.Identities.Get: HTTP.Opera
         \.userId
         "settings/cse/identities"
         \.cseEmailAddress
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Settings.Cse.Identities.Request.GetQuery.self)
     }
 }
 
@@ -97,10 +107,23 @@ extension GoogleGmailContracts.API.Users.Settings.Cse.Identities.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Settings.Cse.Identities.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -119,6 +142,17 @@ extension GoogleGmailContracts.API.Users.Settings.Cse.Identities.Request {
             self.emailAddress = emailAddress
             self.primaryKeyPairId = primaryKeyPairId
             self.signAndEncryptKeyPairs = signAndEncryptKeyPairs
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Settings.Cse.Identities.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

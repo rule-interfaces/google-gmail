@@ -12,7 +12,11 @@ extension Google.Gmail.Path.User.Drafts {
 }
 
 extension Google.Gmail.Path.User.Drafts.Send {
-    public func create(id: String? = nil, message: Google.Gmail.Message? = nil) async throws(Google.Gmail.Failure) -> Google.Gmail.Message {
-        try await self.contract.users.drafts.send.create(userId: self.userId, GoogleGmailContracts.API.Users.Drafts.Send.Request.Create(id: id, message: message))
+    public func create(fields: String? = nil, id: String? = nil, message: Google.Gmail.Message? = nil) async throws(Google.Gmail.Failure) -> Google.Gmail.Message {
+        try await self.contract.users.drafts.send.create(
+            userId: self.userId,
+            GoogleGmailContracts.API.Users.Drafts.Send.Request.CreateQuery(fields: fields),
+            GoogleGmailContracts.API.Users.Drafts.Send.Request.Create(id: id, message: message)
+        )
     }
 }

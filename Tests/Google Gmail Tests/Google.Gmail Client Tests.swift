@@ -55,7 +55,7 @@
         @Test
         func `a message is uploaded as its own bytes with their media type`() async throws {
             let type = try HTTP.MediaType("message/rfc822")
-            let request = try await Self.sent { try await $0.user("me").messages.send.upload.create(.init(Self.bytes, as: type)) }
+            let request = try await Self.sent { try await $0.user("me").messages.send.upload.create(.init(), .init(Self.bytes, as: type)) }
 
             #expect(request.target.reference == "https://gmail.googleapis.com/upload/gmail/v1/users/me/messages/send?uploadType=media")
             #expect(request.headers[.contentType].map(\.text) == ["message/rfc822"])
@@ -67,6 +67,7 @@
             let type = try HTTP.MediaType("message/rfc822")
             let request = try await Self.sent {
                 try await $0.user("me").messages.send.upload.multipart(
+                    .init(),
                     .init(root: .init(threadId: "t"), media: .init(type: type, content: Self.bytes))
                 )
             }

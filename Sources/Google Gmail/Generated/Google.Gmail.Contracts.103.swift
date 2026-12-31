@@ -16,11 +16,14 @@ extension Google.Gmail.Path.User.Draft {
 }
 
 extension Google.Gmail.Path.User.Draft.Upload {
-    public func multipart(_ request: HTTP.Body.Multipart.Related<Google.Gmail.Draft>) async throws(Google.Gmail.Failure) -> Google.Gmail.Draft {
-        try await self.contract.users.drafts.upload.multipart(userId: self.userId, id: self.id, request)
+    public func multipart(
+        _ query: GoogleGmailContracts.API.Users.Drafts.Upload.Request.MultipartUserIdIdQuery,
+        _ request: HTTP.Body.Multipart.Related<Google.Gmail.Draft>
+    ) async throws(Google.Gmail.Failure) -> Google.Gmail.Draft {
+        try await self.contract.users.drafts.upload.multipart(userId: self.userId, id: self.id, query, request)
     }
 
-    public func replace(_ request: HTTP.Body.Media) async throws(Google.Gmail.Failure) -> Google.Gmail.Draft {
-        try await self.contract.users.drafts.upload.replace(userId: self.userId, id: self.id, request)
+    public func replace(_ query: GoogleGmailContracts.API.Users.Drafts.Upload.Request.ReplaceQuery, _ request: HTTP.Body.Media) async throws(Google.Gmail.Failure) -> Google.Gmail.Draft {
+        try await self.contract.users.drafts.upload.replace(userId: self.userId, id: self.id, query, request)
     }
 }

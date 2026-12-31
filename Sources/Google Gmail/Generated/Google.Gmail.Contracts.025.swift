@@ -1,6 +1,9 @@
 import Coder_Macros
+public import Form
+public import Form_Macros
 public import Google_Gmail_Types
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -12,8 +15,12 @@ extension GoogleGmailContracts.API.Users.Settings {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Pop: Pop.Interface, Sendable {
         public protocol Interface {
-            func get(userId: String) async throws(Google.Gmail.Failure) -> Google.Gmail.PopSettings
-            func replace(userId: String, _ request: GoogleGmailContracts.API.Users.Settings.Pop.Request.Replace) async throws(Google.Gmail.Failure) -> Google.Gmail.PopSettings
+            func get(userId: String, _ query: GoogleGmailContracts.API.Users.Settings.Pop.Request.GetQuery) async throws(Google.Gmail.Failure) -> Google.Gmail.PopSettings
+            func replace(
+                userId: String,
+                _ query: GoogleGmailContracts.API.Users.Settings.Pop.Request.ReplaceQuery,
+                _ request: GoogleGmailContracts.API.Users.Settings.Pop.Request.Replace
+            ) async throws(Google.Gmail.Failure) -> Google.Gmail.PopSettings
         }
     }
 }
@@ -27,6 +34,7 @@ extension GoogleGmailContracts.API.Users.Settings.Pop.Get: HTTP.Operation {
         "gmail/v1/users"
         \.userId
         "settings/pop"
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Settings.Pop.Request.GetQuery.self)
     }
 }
 
@@ -37,12 +45,35 @@ extension GoogleGmailContracts.API.Users.Settings.Pop.Replace: HTTP.Operation {
         "gmail/v1/users"
         \.userId
         "settings/pop"
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Settings.Pop.Request.ReplaceQuery.self)
         HTTP.Body.json(GoogleGmailContracts.API.Users.Settings.Pop.Request.Replace.self)
     }
 }
 
 extension GoogleGmailContracts.API.Users.Settings.Pop {
     public enum Request {}
+}
+
+extension GoogleGmailContracts.API.Users.Settings.Pop.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Settings.Pop.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ReplaceQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleGmailContracts.API.Users.Settings.Pop.Request {

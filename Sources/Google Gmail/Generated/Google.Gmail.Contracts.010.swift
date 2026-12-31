@@ -68,10 +68,12 @@ extension GoogleGmailContracts.API.Users.Messages.Upload.Request {
         public var deleted: Bool?
         @Named("internalDateSource")
         public var internalDateSource: GoogleGmailContracts.API.Users.Messages.Upload.Request.MultipartQuery.InternalDateSource?
+        public var fields: String?
 
-        public init(deleted: Bool? = nil, internalDateSource: GoogleGmailContracts.API.Users.Messages.Upload.Request.MultipartQuery.InternalDateSource? = nil) {
+        public init(deleted: Bool? = nil, internalDateSource: GoogleGmailContracts.API.Users.Messages.Upload.Request.MultipartQuery.InternalDateSource? = nil, fields: String? = nil) {
             self.deleted = deleted
             self.internalDateSource = internalDateSource
+            self.fields = fields
         }
     }
 }
@@ -82,10 +84,12 @@ extension GoogleGmailContracts.API.Users.Messages.Upload.Request {
         public var deleted: Bool?
         @Named("internalDateSource")
         public var internalDateSource: GoogleGmailContracts.API.Users.Messages.Upload.Request.CreateQuery.InternalDateSource?
+        public var fields: String?
 
-        public init(deleted: Bool? = nil, internalDateSource: GoogleGmailContracts.API.Users.Messages.Upload.Request.CreateQuery.InternalDateSource? = nil) {
+        public init(deleted: Bool? = nil, internalDateSource: GoogleGmailContracts.API.Users.Messages.Upload.Request.CreateQuery.InternalDateSource? = nil, fields: String? = nil) {
             self.deleted = deleted
             self.internalDateSource = internalDateSource
+            self.fields = fields
         }
     }
 }

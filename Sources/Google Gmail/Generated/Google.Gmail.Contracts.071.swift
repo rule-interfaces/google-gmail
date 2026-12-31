@@ -15,6 +15,7 @@ extension Google.Gmail.Path.User.Messages {
 
 extension Google.Gmail.Path.User.Messages.Send {
     public func create(
+        fields: String? = nil,
         classificationLabelValues: [Google.Gmail.ClassificationLabelValue]? = nil,
         historyId: Coder::Coder.Text<UInt64>? = nil,
         id: String? = nil,
@@ -28,6 +29,7 @@ extension Google.Gmail.Path.User.Messages.Send {
     ) async throws(Google.Gmail.Failure) -> Google.Gmail.Message {
         try await self.contract.users.messages.send.create(
             userId: self.userId,
+            GoogleGmailContracts.API.Users.Messages.Send.Request.CreateQuery(fields: fields),
             GoogleGmailContracts.API.Users.Messages.Send.Request.Create(
                 classificationLabelValues: classificationLabelValues,
                 historyId: historyId,

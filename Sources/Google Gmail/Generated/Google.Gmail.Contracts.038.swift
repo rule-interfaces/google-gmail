@@ -65,7 +65,7 @@ extension GoogleGmailContracts.API.Resumable.Users.Drafts.Create {
 }
 
 extension GoogleGmailContracts.API.Resumable.Users.Drafts.Create.Request {
-    public struct SendHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SendHeaders: Hashable, HTTP.Header.Record {
         public var contentRange: String?
 
         public init(contentRange: String? = nil) {
@@ -79,7 +79,7 @@ extension GoogleGmailContracts.API.Resumable.Users.Drafts.Create {
 }
 
 extension GoogleGmailContracts.API.Resumable.Users.Drafts.Create.Reply {
-    public struct SendHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SendHeaders: Hashable, HTTP.Header.Record {
         public var range: String?
 
         public init(range: String? = nil) {

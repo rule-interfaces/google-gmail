@@ -34,9 +34,14 @@ extension GoogleGmailContracts.API.Users {
                 _ query: GoogleGmailContracts.API.Users.Messages.Request.CreateQuery,
                 _ request: GoogleGmailContracts.API.Users.Messages.Request.Create
             ) async throws(Google.Gmail.Failure) -> Google.Gmail.Message
-            func modify(userId: String, id: String, _ request: GoogleGmailContracts.API.Users.Messages.Request.Modify) async throws(Google.Gmail.Failure) -> Google.Gmail.Message
-            func trash(userId: String, id: String) async throws(Google.Gmail.Failure) -> Google.Gmail.Message
-            func untrash(userId: String, id: String) async throws(Google.Gmail.Failure) -> Google.Gmail.Message
+            func modify(
+                userId: String,
+                id: String,
+                _ query: GoogleGmailContracts.API.Users.Messages.Request.ModifyQuery,
+                _ request: GoogleGmailContracts.API.Users.Messages.Request.Modify
+            ) async throws(Google.Gmail.Failure) -> Google.Gmail.Message
+            func trash(userId: String, id: String, _ query: GoogleGmailContracts.API.Users.Messages.Request.TrashQuery) async throws(Google.Gmail.Failure) -> Google.Gmail.Message
+            func untrash(userId: String, id: String, _ query: GoogleGmailContracts.API.Users.Messages.Request.UntrashQuery) async throws(Google.Gmail.Failure) -> Google.Gmail.Message
         }
     }
 }
@@ -98,6 +103,7 @@ extension GoogleGmailContracts.API.Users.Messages.Modify: HTTP.Operation {
         "messages"
         \.id
         "modify"
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Messages.Request.ModifyQuery.self)
         HTTP.Body.json(GoogleGmailContracts.API.Users.Messages.Request.Modify.self)
     }
 }
@@ -111,6 +117,7 @@ extension GoogleGmailContracts.API.Users.Messages.Trash: HTTP.Operation {
         "messages"
         \.id
         "trash"
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Messages.Request.TrashQuery.self)
     }
 }
 
@@ -123,6 +130,7 @@ extension GoogleGmailContracts.API.Users.Messages.Untrash: HTTP.Operation {
         "messages"
         \.id
         "untrash"
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Messages.Request.UntrashQuery.self)
     }
 }
 
@@ -136,10 +144,12 @@ extension GoogleGmailContracts.API.Users.Messages.Request {
         public var format: GoogleGmailContracts.API.Users.Messages.Request.GetQuery.Format?
         @Named("metadataHeaders")
         public var metadataHeaders: [String]?
+        public var fields: String?
 
-        public init(format: GoogleGmailContracts.API.Users.Messages.Request.GetQuery.Format? = nil, metadataHeaders: [String]? = nil) {
+        public init(format: GoogleGmailContracts.API.Users.Messages.Request.GetQuery.Format? = nil, metadataHeaders: [String]? = nil, fields: String? = nil) {
             self.format = format
             self.metadataHeaders = metadataHeaders
+            self.fields = fields
         }
     }
 }
@@ -156,13 +166,15 @@ extension GoogleGmailContracts.API.Users.Messages.Request {
         @Named("pageToken")
         public var pageToken: String?
         public var q: String?
+        public var fields: String?
 
-        public init(includeSpamTrash: Bool? = nil, labelIds: [String]? = nil, maxResults: UInt32? = nil, pageToken: String? = nil, q: String? = nil) {
+        public init(includeSpamTrash: Bool? = nil, labelIds: [String]? = nil, maxResults: UInt32? = nil, pageToken: String? = nil, q: String? = nil, fields: String? = nil) {
             self.includeSpamTrash = includeSpamTrash
             self.labelIds = labelIds
             self.maxResults = maxResults
             self.pageToken = pageToken
             self.q = q
+            self.fields = fields
         }
     }
 }
@@ -173,10 +185,12 @@ extension GoogleGmailContracts.API.Users.Messages.Request {
         public var deleted: Bool?
         @Named("internalDateSource")
         public var internalDateSource: GoogleGmailContracts.API.Users.Messages.Request.CreateQuery.InternalDateSource?
+        public var fields: String?
 
-        public init(deleted: Bool? = nil, internalDateSource: GoogleGmailContracts.API.Users.Messages.Request.CreateQuery.InternalDateSource? = nil) {
+        public init(deleted: Bool? = nil, internalDateSource: GoogleGmailContracts.API.Users.Messages.Request.CreateQuery.InternalDateSource? = nil, fields: String? = nil) {
             self.deleted = deleted
             self.internalDateSource = internalDateSource
+            self.fields = fields
         }
     }
 }
@@ -228,6 +242,17 @@ extension GoogleGmailContracts.API.Users.Messages.Request {
 }
 
 extension GoogleGmailContracts.API.Users.Messages.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ModifyQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Messages.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Modify: Hashable, Sendable, JSON.Coded {
         @Named("addClassificationLabels")
@@ -249,6 +274,28 @@ extension GoogleGmailContracts.API.Users.Messages.Request {
             self.addLabelIds = addLabelIds
             self.removeClassificationLabelIds = removeClassificationLabelIds
             self.removeLabelIds = removeLabelIds
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Messages.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct TrashQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Messages.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct UntrashQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

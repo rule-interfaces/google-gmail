@@ -12,14 +12,24 @@ extension Google.Gmail.Path.User {
 }
 
 extension Google.Gmail.Path.User.Drafts {
-    public func list(includeSpamTrash: Bool? = nil, maxResults: UInt32? = nil, pageToken: String? = nil, q: String? = nil) async throws(Google.Gmail.Failure) -> Google.Gmail.ListDraftsResponse {
+    public func list(
+        includeSpamTrash: Bool? = nil,
+        maxResults: UInt32? = nil,
+        pageToken: String? = nil,
+        q: String? = nil,
+        fields: String? = nil
+    ) async throws(Google.Gmail.Failure) -> Google.Gmail.ListDraftsResponse {
         try await self.contract.users.drafts.list(
             userId: self.userId,
-            GoogleGmailContracts.API.Users.Drafts.Request.ListQuery(includeSpamTrash: includeSpamTrash, maxResults: maxResults, pageToken: pageToken, q: q)
+            GoogleGmailContracts.API.Users.Drafts.Request.ListQuery(includeSpamTrash: includeSpamTrash, maxResults: maxResults, pageToken: pageToken, q: q, fields: fields)
         )
     }
 
-    public func create(id: String? = nil, message: Google.Gmail.Message? = nil) async throws(Google.Gmail.Failure) -> Google.Gmail.Draft {
-        try await self.contract.users.drafts.create(userId: self.userId, GoogleGmailContracts.API.Users.Drafts.Request.Create(id: id, message: message))
+    public func create(fields: String? = nil, id: String? = nil, message: Google.Gmail.Message? = nil) async throws(Google.Gmail.Failure) -> Google.Gmail.Draft {
+        try await self.contract.users.drafts.create(
+            userId: self.userId,
+            GoogleGmailContracts.API.Users.Drafts.Request.CreateQuery(fields: fields),
+            GoogleGmailContracts.API.Users.Drafts.Request.Create(id: id, message: message)
+        )
     }
 }

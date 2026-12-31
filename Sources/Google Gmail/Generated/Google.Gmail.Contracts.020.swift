@@ -50,19 +50,22 @@ extension GoogleGmailContracts.API.Users.History.Request {
         public var pageToken: String?
         @Named("startHistoryId")
         public var startHistoryId: Coder::Coder.Text<UInt64>?
+        public var fields: String?
 
         public init(
             historyTypes: [GoogleGmailContracts.API.Users.History.Request.ListQuery.HistoryTypes]? = nil,
             labelId: String? = nil,
             maxResults: UInt32? = nil,
             pageToken: String? = nil,
-            startHistoryId: Coder::Coder.Text<UInt64>? = nil
+            startHistoryId: Coder::Coder.Text<UInt64>? = nil,
+            fields: String? = nil
         ) {
             self.historyTypes = historyTypes
             self.labelId = labelId
             self.maxResults = maxResults
             self.pageToken = pageToken
             self.startHistoryId = startHistoryId
+            self.fields = fields
         }
     }
 }

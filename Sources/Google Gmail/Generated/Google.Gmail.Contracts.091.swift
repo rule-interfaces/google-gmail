@@ -12,14 +12,18 @@ extension Google.Gmail.Path.User.Settings {
 }
 
 extension Google.Gmail.Path.User.Settings.Delegates {
-    public func list() async throws(Google.Gmail.Failure) -> Google.Gmail.ListDelegatesResponse { try await self.contract.users.settings.delegates.list(userId: self.userId) }
+    public func list(fields: String? = nil) async throws(Google.Gmail.Failure) -> Google.Gmail.ListDelegatesResponse {
+        try await self.contract.users.settings.delegates.list(userId: self.userId, GoogleGmailContracts.API.Users.Settings.Delegates.Request.ListQuery(fields: fields))
+    }
 
     public func create(
+        fields: String? = nil,
         delegateEmail: String? = nil,
         verificationStatus: GoogleGmailContracts.API.Users.Settings.Delegates.Request.Create.VerificationStatus? = nil
     ) async throws(Google.Gmail.Failure) -> Google.Gmail.Delegate {
         try await self.contract.users.settings.delegates.create(
             userId: self.userId,
+            GoogleGmailContracts.API.Users.Settings.Delegates.Request.CreateQuery(fields: fields),
             GoogleGmailContracts.API.Users.Settings.Delegates.Request.Create(delegateEmail: delegateEmail, verificationStatus: verificationStatus)
         )
     }

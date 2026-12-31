@@ -70,23 +70,26 @@ extension GoogleGmailContracts.API.Users.Messages.Import.Resumable.Request {
         public var neverMarkSpam: Bool?
         @Named("processForCalendar")
         public var processForCalendar: Bool?
+        public var fields: String?
 
         public init(
             deleted: Bool? = nil,
             internalDateSource: GoogleGmailContracts.API.Users.Messages.Import.Resumable.Request.CreateQuery.InternalDateSource? = nil,
             neverMarkSpam: Bool? = nil,
-            processForCalendar: Bool? = nil
+            processForCalendar: Bool? = nil,
+            fields: String? = nil
         ) {
             self.deleted = deleted
             self.internalDateSource = internalDateSource
             self.neverMarkSpam = neverMarkSpam
             self.processForCalendar = processForCalendar
+            self.fields = fields
         }
     }
 }
 
 extension GoogleGmailContracts.API.Users.Messages.Import.Resumable.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xUploadContentType: String?
         public var xUploadContentLength: Int64?
 
@@ -148,7 +151,7 @@ extension GoogleGmailContracts.API.Users.Messages.Import.Resumable {
 }
 
 extension GoogleGmailContracts.API.Users.Messages.Import.Resumable.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var location: String
 
         public init(location: String) {

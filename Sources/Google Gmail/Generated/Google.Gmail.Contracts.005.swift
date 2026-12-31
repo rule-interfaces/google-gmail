@@ -19,12 +19,14 @@ extension GoogleGmailContracts.API.Users.Drafts {
         public protocol Interface {
             func create(
                 userId: String,
+                _ query: GoogleGmailContracts.API.Users.Drafts.Resumable.Request.CreateQuery,
                 _ headers: GoogleGmailContracts.API.Users.Drafts.Resumable.Request.CreateHeaders,
                 _ request: GoogleGmailContracts.API.Users.Drafts.Resumable.Request.Create
             ) async throws(Google.Gmail.Failure) -> HTTP.Reply.Message<GoogleGmailContracts.API.Users.Drafts.Resumable.Reply.CreateHeaders, HTTP.Reply.Nothing>
             func replace(
                 userId: String,
                 id: String,
+                _ query: GoogleGmailContracts.API.Users.Drafts.Resumable.Request.ReplaceQuery,
                 _ headers: GoogleGmailContracts.API.Users.Drafts.Resumable.Request.ReplaceHeaders,
                 _ request: GoogleGmailContracts.API.Users.Drafts.Resumable.Request.Replace
             ) async throws(Google.Gmail.Failure) -> HTTP.Reply.Message<GoogleGmailContracts.API.Users.Drafts.Resumable.Reply.ReplaceHeaders, HTTP.Reply.Nothing>
@@ -42,6 +44,7 @@ extension GoogleGmailContracts.API.Users.Drafts.Resumable.Create: HTTP.Operation
         \.userId
         "drafts"
         HTTP.Query.Pair("uploadType", "resumable")
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Drafts.Resumable.Request.CreateQuery.self)
         HTTP.Header.record(GoogleGmailContracts.API.Users.Drafts.Resumable.Request.CreateHeaders.self)
         HTTP.Body.json(GoogleGmailContracts.API.Users.Drafts.Resumable.Request.Create.self)
     }
@@ -65,6 +68,7 @@ extension GoogleGmailContracts.API.Users.Drafts.Resumable.Replace: HTTP.Operatio
         "drafts"
         \.id
         HTTP.Query.Pair("uploadType", "resumable")
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Drafts.Resumable.Request.ReplaceQuery.self)
         HTTP.Header.record(GoogleGmailContracts.API.Users.Drafts.Resumable.Request.ReplaceHeaders.self)
         HTTP.Body.json(GoogleGmailContracts.API.Users.Drafts.Resumable.Request.Replace.self)
     }
@@ -84,7 +88,18 @@ extension GoogleGmailContracts.API.Users.Drafts.Resumable {
 }
 
 extension GoogleGmailContracts.API.Users.Drafts.Resumable.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Drafts.Resumable.Request {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xUploadContentType: String?
         public var xUploadContentLength: Int64?
 
@@ -109,7 +124,18 @@ extension GoogleGmailContracts.API.Users.Drafts.Resumable.Request {
 }
 
 extension GoogleGmailContracts.API.Users.Drafts.Resumable.Request {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ReplaceQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Drafts.Resumable.Request {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var xUploadContentType: String?
         public var xUploadContentLength: Int64?
 
@@ -138,7 +164,7 @@ extension GoogleGmailContracts.API.Users.Drafts.Resumable {
 }
 
 extension GoogleGmailContracts.API.Users.Drafts.Resumable.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var location: String
 
         public init(location: String) {
@@ -148,7 +174,7 @@ extension GoogleGmailContracts.API.Users.Drafts.Resumable.Reply {
 }
 
 extension GoogleGmailContracts.API.Users.Drafts.Resumable.Reply {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var location: String
 
         public init(location: String) {

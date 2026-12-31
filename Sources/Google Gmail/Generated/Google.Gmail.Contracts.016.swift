@@ -66,16 +66,18 @@ extension GoogleGmailContracts.API.Users.Messages.Resumable.Request {
         public var deleted: Bool?
         @Named("internalDateSource")
         public var internalDateSource: GoogleGmailContracts.API.Users.Messages.Resumable.Request.CreateQuery.InternalDateSource?
+        public var fields: String?
 
-        public init(deleted: Bool? = nil, internalDateSource: GoogleGmailContracts.API.Users.Messages.Resumable.Request.CreateQuery.InternalDateSource? = nil) {
+        public init(deleted: Bool? = nil, internalDateSource: GoogleGmailContracts.API.Users.Messages.Resumable.Request.CreateQuery.InternalDateSource? = nil, fields: String? = nil) {
             self.deleted = deleted
             self.internalDateSource = internalDateSource
+            self.fields = fields
         }
     }
 }
 
 extension GoogleGmailContracts.API.Users.Messages.Resumable.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xUploadContentType: String?
         public var xUploadContentLength: Int64?
 
@@ -137,7 +139,7 @@ extension GoogleGmailContracts.API.Users.Messages.Resumable {
 }
 
 extension GoogleGmailContracts.API.Users.Messages.Resumable.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var location: String
 
         public init(location: String) {

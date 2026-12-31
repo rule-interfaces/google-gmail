@@ -6,8 +6,8 @@
     extension Allocations {
         @Test
         func `Routes 1`() {
-            Self.record("GoogleGmailContracts.API.Users.Drafts.Upload.MultipartUserIdRequest.route", expected: 3) {
-                Benchmark.consume(GoogleGmailContracts.API.Users.Drafts.Upload.MultipartUserIdRequest.route)
+            Self.record("GoogleGmailContracts.API.Users.Drafts.Upload.MultipartUserIdQuery.route", expected: 3) {
+                Benchmark.consume(GoogleGmailContracts.API.Users.Drafts.Upload.MultipartUserIdQuery.route)
             }
             Self.record("GoogleGmailContracts.API.Users.Drafts.Upload.MultipartUserIdId.route", expected: 3) {
                 Benchmark.consume(GoogleGmailContracts.API.Users.Drafts.Upload.MultipartUserIdId.route)

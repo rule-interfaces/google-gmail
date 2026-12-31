@@ -13,7 +13,9 @@ extension Google.Gmail.Path.User.Settings {
 }
 
 extension Google.Gmail.Path.User.Settings.Filter {
-    public func get() async throws(Google.Gmail.Failure) -> Google.Gmail.Filter { try await self.contract.users.settings.filters.get(userId: self.userId, id: self.id) }
+    public func get(fields: String? = nil) async throws(Google.Gmail.Failure) -> Google.Gmail.Filter {
+        try await self.contract.users.settings.filters.get(userId: self.userId, id: self.id, GoogleGmailContracts.API.Users.Settings.Filters.Request.GetQuery(fields: fields))
+    }
 
     public func delete() async throws(Google.Gmail.Failure) { try await self.contract.users.settings.filters.delete(userId: self.userId, id: self.id) }
 }

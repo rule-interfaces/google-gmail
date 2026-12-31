@@ -13,9 +13,12 @@ extension Google.Gmail.Path.User.Settings {
 }
 
 extension Google.Gmail.Path.User.Settings.Alias {
-    public func get() async throws(Google.Gmail.Failure) -> Google.Gmail.SendAs { try await self.contract.users.settings.sendAs.get(userId: self.userId, sendAsEmail: self.sendAsEmail) }
+    public func get(fields: String? = nil) async throws(Google.Gmail.Failure) -> Google.Gmail.SendAs {
+        try await self.contract.users.settings.sendAs.get(userId: self.userId, sendAsEmail: self.sendAsEmail, GoogleGmailContracts.API.Users.Settings.SendAs.Request.GetQuery(fields: fields))
+    }
 
     public func replace(
+        fields: String? = nil,
         displayName: String? = nil,
         isDefault: Bool? = nil,
         isPrimary: Bool? = nil,
@@ -29,6 +32,7 @@ extension Google.Gmail.Path.User.Settings.Alias {
         try await self.contract.users.settings.sendAs.replace(
             userId: self.userId,
             sendAsEmail: self.sendAsEmail,
+            GoogleGmailContracts.API.Users.Settings.SendAs.Request.ReplaceQuery(fields: fields),
             GoogleGmailContracts.API.Users.Settings.SendAs.Request.Replace(
                 displayName: displayName,
                 isDefault: isDefault,
@@ -44,6 +48,7 @@ extension Google.Gmail.Path.User.Settings.Alias {
     }
 
     public func update(
+        fields: String? = nil,
         displayName: String? = nil,
         isDefault: Bool? = nil,
         isPrimary: Bool? = nil,
@@ -57,6 +62,7 @@ extension Google.Gmail.Path.User.Settings.Alias {
         try await self.contract.users.settings.sendAs.update(
             userId: self.userId,
             sendAsEmail: self.sendAsEmail,
+            GoogleGmailContracts.API.Users.Settings.SendAs.Request.UpdateQuery(fields: fields),
             GoogleGmailContracts.API.Users.Settings.SendAs.Request.Update(
                 displayName: displayName,
                 isDefault: isDefault,

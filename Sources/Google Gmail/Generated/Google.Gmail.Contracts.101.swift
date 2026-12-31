@@ -17,11 +17,12 @@ extension Google.Gmail.Path.User.Threads {
         labelIds: [String]? = nil,
         maxResults: UInt32? = nil,
         pageToken: String? = nil,
-        q: String? = nil
+        q: String? = nil,
+        fields: String? = nil
     ) async throws(Google.Gmail.Failure) -> Google.Gmail.ListThreadsResponse {
         try await self.contract.users.threads.list(
             userId: self.userId,
-            GoogleGmailContracts.API.Users.Threads.Request.ListQuery(includeSpamTrash: includeSpamTrash, labelIds: labelIds, maxResults: maxResults, pageToken: pageToken, q: q)
+            GoogleGmailContracts.API.Users.Threads.Request.ListQuery(includeSpamTrash: includeSpamTrash, labelIds: labelIds, maxResults: maxResults, pageToken: pageToken, q: q, fields: fields)
         )
     }
 }

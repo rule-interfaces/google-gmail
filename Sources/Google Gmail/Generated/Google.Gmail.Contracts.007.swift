@@ -72,17 +72,20 @@ extension GoogleGmailContracts.API.Users.Messages.Import.Upload.Request {
         public var neverMarkSpam: Bool?
         @Named("processForCalendar")
         public var processForCalendar: Bool?
+        public var fields: String?
 
         public init(
             deleted: Bool? = nil,
             internalDateSource: GoogleGmailContracts.API.Users.Messages.Import.Upload.Request.MultipartQuery.InternalDateSource? = nil,
             neverMarkSpam: Bool? = nil,
-            processForCalendar: Bool? = nil
+            processForCalendar: Bool? = nil,
+            fields: String? = nil
         ) {
             self.deleted = deleted
             self.internalDateSource = internalDateSource
             self.neverMarkSpam = neverMarkSpam
             self.processForCalendar = processForCalendar
+            self.fields = fields
         }
     }
 }
@@ -97,17 +100,20 @@ extension GoogleGmailContracts.API.Users.Messages.Import.Upload.Request {
         public var neverMarkSpam: Bool?
         @Named("processForCalendar")
         public var processForCalendar: Bool?
+        public var fields: String?
 
         public init(
             deleted: Bool? = nil,
             internalDateSource: GoogleGmailContracts.API.Users.Messages.Import.Upload.Request.CreateQuery.InternalDateSource? = nil,
             neverMarkSpam: Bool? = nil,
-            processForCalendar: Bool? = nil
+            processForCalendar: Bool? = nil,
+            fields: String? = nil
         ) {
             self.deleted = deleted
             self.internalDateSource = internalDateSource
             self.neverMarkSpam = neverMarkSpam
             self.processForCalendar = processForCalendar
+            self.fields = fields
         }
     }
 }

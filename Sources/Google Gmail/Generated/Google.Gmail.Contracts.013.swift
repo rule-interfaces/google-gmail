@@ -1,7 +1,11 @@
 public import Coder
 import Coder_Macros
+public import Form
+import Form_IETF_RFC_4648
+public import Form_Macros
 public import Google_Gmail_Types
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 public import IETF_RFC_4648
@@ -17,7 +21,11 @@ extension GoogleGmailContracts.API.Users.Messages {
         public protocol Interface {
             var upload: GoogleGmailContracts.API.Users.Messages.Send.Upload { get }
             var resumable: GoogleGmailContracts.API.Users.Messages.Send.Resumable { get }
-            func create(userId: String, _ request: GoogleGmailContracts.API.Users.Messages.Send.Request.Create) async throws(Google.Gmail.Failure) -> Google.Gmail.Message
+            func create(
+                userId: String,
+                _ query: GoogleGmailContracts.API.Users.Messages.Send.Request.CreateQuery,
+                _ request: GoogleGmailContracts.API.Users.Messages.Send.Request.Create
+            ) async throws(Google.Gmail.Failure) -> Google.Gmail.Message
         }
     }
 }
@@ -31,12 +39,24 @@ extension GoogleGmailContracts.API.Users.Messages.Send.Create: HTTP.Operation {
         "gmail/v1/users"
         \.userId
         "messages/send"
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Messages.Send.Request.CreateQuery.self)
         HTTP.Body.json(GoogleGmailContracts.API.Users.Messages.Send.Request.Create.self)
     }
 }
 
 extension GoogleGmailContracts.API.Users.Messages.Send {
     public enum Request {}
+}
+
+extension GoogleGmailContracts.API.Users.Messages.Send.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleGmailContracts.API.Users.Messages.Send.Request {

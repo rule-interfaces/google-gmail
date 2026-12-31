@@ -12,14 +12,18 @@ extension Google.Gmail.Path.User.Settings {
 }
 
 extension Google.Gmail.Path.User.Settings.ForwardingAddresses {
-    public func list() async throws(Google.Gmail.Failure) -> Google.Gmail.ListForwardingAddressesResponse { try await self.contract.users.settings.forwardingAddresses.list(userId: self.userId) }
+    public func list(fields: String? = nil) async throws(Google.Gmail.Failure) -> Google.Gmail.ListForwardingAddressesResponse {
+        try await self.contract.users.settings.forwardingAddresses.list(userId: self.userId, GoogleGmailContracts.API.Users.Settings.ForwardingAddresses.Request.ListQuery(fields: fields))
+    }
 
     public func create(
+        fields: String? = nil,
         forwardingEmail: String? = nil,
         verificationStatus: GoogleGmailContracts.API.Users.Settings.ForwardingAddresses.Request.Create.VerificationStatus? = nil
     ) async throws(Google.Gmail.Failure) -> Google.Gmail.ForwardingAddress {
         try await self.contract.users.settings.forwardingAddresses.create(
             userId: self.userId,
+            GoogleGmailContracts.API.Users.Settings.ForwardingAddresses.Request.CreateQuery(fields: fields),
             GoogleGmailContracts.API.Users.Settings.ForwardingAddresses.Request.Create(forwardingEmail: forwardingEmail, verificationStatus: verificationStatus)
         )
     }

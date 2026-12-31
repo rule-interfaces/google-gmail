@@ -20,8 +20,18 @@ extension GoogleGmailContracts.API.Users.Settings.Cse {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Keypairs: Keypairs.Interface, Sendable {
         public protocol Interface {
-            func disable(userId: String, keyPairId: String, _ request: JSON) async throws(Google.Gmail.Failure) -> Google.Gmail.CseKeyPair
-            func enable(userId: String, keyPairId: String, _ request: JSON) async throws(Google.Gmail.Failure) -> Google.Gmail.CseKeyPair
+            func disable(
+                userId: String,
+                keyPairId: String,
+                _ query: GoogleGmailContracts.API.Users.Settings.Cse.Keypairs.Request.DisableQuery,
+                _ request: JSON
+            ) async throws(Google.Gmail.Failure) -> Google.Gmail.CseKeyPair
+            func enable(
+                userId: String,
+                keyPairId: String,
+                _ query: GoogleGmailContracts.API.Users.Settings.Cse.Keypairs.Request.EnableQuery,
+                _ request: JSON
+            ) async throws(Google.Gmail.Failure) -> Google.Gmail.CseKeyPair
             func obliterate(userId: String, keyPairId: String, _ request: JSON) async throws(Google.Gmail.Failure)
             func list(userId: String, _ query: GoogleGmailContracts.API.Users.Settings.Cse.Keypairs.Request.ListQuery) async throws(Google.Gmail.Failure) -> Google.Gmail.ListCseKeyPairsResponse
             func create(
@@ -29,7 +39,7 @@ extension GoogleGmailContracts.API.Users.Settings.Cse {
                 _ query: GoogleGmailContracts.API.Users.Settings.Cse.Keypairs.Request.CreateQuery,
                 _ request: GoogleGmailContracts.API.Users.Settings.Cse.Keypairs.Request.Create
             ) async throws(Google.Gmail.Failure) -> Google.Gmail.CseKeyPair
-            func get(userId: String, keyPairId: String) async throws(Google.Gmail.Failure) -> Google.Gmail.CseKeyPair
+            func get(userId: String, keyPairId: String, _ query: GoogleGmailContracts.API.Users.Settings.Cse.Keypairs.Request.GetQuery) async throws(Google.Gmail.Failure) -> Google.Gmail.CseKeyPair
         }
     }
 }
@@ -67,6 +77,7 @@ extension GoogleGmailContracts.API.Users.Settings.Cse.Keypairs.Disable: HTTP.Ope
         \.userId
         "settings/cse/keypairs"
         HTTP.Segment.Value<String>(ending: ":disable")
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Settings.Cse.Keypairs.Request.DisableQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
@@ -79,6 +90,7 @@ extension GoogleGmailContracts.API.Users.Settings.Cse.Keypairs.Enable: HTTP.Oper
         \.userId
         "settings/cse/keypairs"
         HTTP.Segment.Value<String>(ending: ":enable")
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Settings.Cse.Keypairs.Request.EnableQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
@@ -91,6 +103,7 @@ extension GoogleGmailContracts.API.Users.Settings.Cse.Keypairs.Get: HTTP.Operati
         \.userId
         "settings/cse/keypairs"
         \.keyPairId
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Settings.Cse.Keypairs.Request.GetQuery.self)
     }
 }
 
@@ -117,10 +130,12 @@ extension GoogleGmailContracts.API.Users.Settings.Cse.Keypairs.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }
@@ -130,9 +145,11 @@ extension GoogleGmailContracts.API.Users.Settings.Cse.Keypairs.Request {
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("chainValidation")
         public var chainValidation: GoogleGmailContracts.API.Users.Settings.Cse.Keypairs.Request.CreateQuery.ChainValidation?
+        public var fields: String?
 
-        public init(chainValidation: GoogleGmailContracts.API.Users.Settings.Cse.Keypairs.Request.CreateQuery.ChainValidation? = nil) {
+        public init(chainValidation: GoogleGmailContracts.API.Users.Settings.Cse.Keypairs.Request.CreateQuery.ChainValidation? = nil, fields: String? = nil) {
             self.chainValidation = chainValidation
+            self.fields = fields
         }
     }
 }
@@ -169,6 +186,39 @@ extension GoogleGmailContracts.API.Users.Settings.Cse.Keypairs.Request {
             self.pkcs7 = pkcs7
             self.privateKeyMetadata = privateKeyMetadata
             self.subjectEmailAddresses = subjectEmailAddresses
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Settings.Cse.Keypairs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DisableQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Settings.Cse.Keypairs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct EnableQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Settings.Cse.Keypairs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

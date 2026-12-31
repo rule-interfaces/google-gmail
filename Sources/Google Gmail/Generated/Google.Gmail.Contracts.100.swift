@@ -14,8 +14,13 @@ extension Google.Gmail.Path.User.Settings.Alias {
 }
 
 extension Google.Gmail.Path.User.Settings.Alias.SmimeConfig {
-    public func get() async throws(Google.Gmail.Failure) -> Google.Gmail.SmimeInfo {
-        try await self.contract.users.settings.sendAs.smimeInfo.get(userId: self.userId, sendAsEmail: self.sendAsEmail, id: self.id)
+    public func get(fields: String? = nil) async throws(Google.Gmail.Failure) -> Google.Gmail.SmimeInfo {
+        try await self.contract.users.settings.sendAs.smimeInfo.get(
+            userId: self.userId,
+            sendAsEmail: self.sendAsEmail,
+            id: self.id,
+            GoogleGmailContracts.API.Users.Settings.SendAs.SmimeInfo.Request.GetQuery(fields: fields)
+        )
     }
 
     public func delete() async throws(Google.Gmail.Failure) { try await self.contract.users.settings.sendAs.smimeInfo.delete(userId: self.userId, sendAsEmail: self.sendAsEmail, id: self.id) }

@@ -1,6 +1,9 @@
 import Coder_Macros
+public import Form
+public import Form_Macros
 public import Google_Gmail_Types
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -13,11 +16,25 @@ extension GoogleGmailContracts.API.Users.Settings {
     public struct SendAs: SendAs.Interface, Sendable {
         public protocol Interface {
             var smimeInfo: GoogleGmailContracts.API.Users.Settings.SendAs.SmimeInfo { get }
-            func list(userId: String) async throws(Google.Gmail.Failure) -> Google.Gmail.ListSendAsResponse
-            func create(userId: String, _ request: GoogleGmailContracts.API.Users.Settings.SendAs.Request.Create) async throws(Google.Gmail.Failure) -> Google.Gmail.SendAs
-            func get(userId: String, sendAsEmail: String) async throws(Google.Gmail.Failure) -> Google.Gmail.SendAs
-            func replace(userId: String, sendAsEmail: String, _ request: GoogleGmailContracts.API.Users.Settings.SendAs.Request.Replace) async throws(Google.Gmail.Failure) -> Google.Gmail.SendAs
-            func update(userId: String, sendAsEmail: String, _ request: GoogleGmailContracts.API.Users.Settings.SendAs.Request.Update) async throws(Google.Gmail.Failure) -> Google.Gmail.SendAs
+            func list(userId: String, _ query: GoogleGmailContracts.API.Users.Settings.SendAs.Request.ListQuery) async throws(Google.Gmail.Failure) -> Google.Gmail.ListSendAsResponse
+            func create(
+                userId: String,
+                _ query: GoogleGmailContracts.API.Users.Settings.SendAs.Request.CreateQuery,
+                _ request: GoogleGmailContracts.API.Users.Settings.SendAs.Request.Create
+            ) async throws(Google.Gmail.Failure) -> Google.Gmail.SendAs
+            func get(userId: String, sendAsEmail: String, _ query: GoogleGmailContracts.API.Users.Settings.SendAs.Request.GetQuery) async throws(Google.Gmail.Failure) -> Google.Gmail.SendAs
+            func replace(
+                userId: String,
+                sendAsEmail: String,
+                _ query: GoogleGmailContracts.API.Users.Settings.SendAs.Request.ReplaceQuery,
+                _ request: GoogleGmailContracts.API.Users.Settings.SendAs.Request.Replace
+            ) async throws(Google.Gmail.Failure) -> Google.Gmail.SendAs
+            func update(
+                userId: String,
+                sendAsEmail: String,
+                _ query: GoogleGmailContracts.API.Users.Settings.SendAs.Request.UpdateQuery,
+                _ request: GoogleGmailContracts.API.Users.Settings.SendAs.Request.Update
+            ) async throws(Google.Gmail.Failure) -> Google.Gmail.SendAs
             func delete(userId: String, sendAsEmail: String) async throws(Google.Gmail.Failure)
             func verify(userId: String, sendAsEmail: String) async throws(Google.Gmail.Failure)
         }
@@ -33,6 +50,7 @@ extension GoogleGmailContracts.API.Users.Settings.SendAs.List: HTTP.Operation {
         "gmail/v1/users"
         \.userId
         "settings/sendAs"
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Settings.SendAs.Request.ListQuery.self)
     }
 }
 
@@ -43,6 +61,7 @@ extension GoogleGmailContracts.API.Users.Settings.SendAs.Create: HTTP.Operation 
         "gmail/v1/users"
         \.userId
         "settings/sendAs"
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Settings.SendAs.Request.CreateQuery.self)
         HTTP.Body.json(GoogleGmailContracts.API.Users.Settings.SendAs.Request.Create.self)
     }
 }
@@ -55,6 +74,7 @@ extension GoogleGmailContracts.API.Users.Settings.SendAs.Get: HTTP.Operation {
         \.userId
         "settings/sendAs"
         \.sendAsEmail
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Settings.SendAs.Request.GetQuery.self)
     }
 }
 
@@ -66,6 +86,7 @@ extension GoogleGmailContracts.API.Users.Settings.SendAs.Replace: HTTP.Operation
         \.userId
         "settings/sendAs"
         \.sendAsEmail
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Settings.SendAs.Request.ReplaceQuery.self)
         HTTP.Body.json(GoogleGmailContracts.API.Users.Settings.SendAs.Request.Replace.self)
     }
 }
@@ -78,6 +99,7 @@ extension GoogleGmailContracts.API.Users.Settings.SendAs.Update: HTTP.Operation 
         \.userId
         "settings/sendAs"
         \.sendAsEmail
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Settings.SendAs.Request.UpdateQuery.self)
         HTTP.Body.json(GoogleGmailContracts.API.Users.Settings.SendAs.Request.Update.self)
     }
 }
@@ -107,6 +129,28 @@ extension GoogleGmailContracts.API.Users.Settings.SendAs.Verify: HTTP.Acknowledg
 
 extension GoogleGmailContracts.API.Users.Settings.SendAs {
     public enum Request {}
+}
+
+extension GoogleGmailContracts.API.Users.Settings.SendAs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Settings.SendAs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleGmailContracts.API.Users.Settings.SendAs.Request {
@@ -155,6 +199,28 @@ extension GoogleGmailContracts.API.Users.Settings.SendAs.Request {
 }
 
 extension GoogleGmailContracts.API.Users.Settings.SendAs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Settings.SendAs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ReplaceQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Settings.SendAs.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Replace: Hashable, Sendable, JSON.Coded {
         @Named("displayName")
@@ -195,6 +261,17 @@ extension GoogleGmailContracts.API.Users.Settings.SendAs.Request {
             self.smtpMsa = smtpMsa
             self.treatAsAlias = treatAsAlias
             self.verificationStatus = verificationStatus
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Settings.SendAs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct UpdateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

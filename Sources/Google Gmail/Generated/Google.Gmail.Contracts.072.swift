@@ -15,11 +15,14 @@ extension Google.Gmail.Path.User.Messages.Send {
 }
 
 extension Google.Gmail.Path.User.Messages.Send.Upload {
-    public func multipart(_ request: HTTP.Body.Multipart.Related<Google.Gmail.Message>) async throws(Google.Gmail.Failure) -> Google.Gmail.Message {
-        try await self.contract.users.messages.send.upload.multipart(userId: self.userId, request)
+    public func multipart(
+        _ query: GoogleGmailContracts.API.Users.Messages.Send.Upload.Request.MultipartQuery,
+        _ request: HTTP.Body.Multipart.Related<Google.Gmail.Message>
+    ) async throws(Google.Gmail.Failure) -> Google.Gmail.Message {
+        try await self.contract.users.messages.send.upload.multipart(userId: self.userId, query, request)
     }
 
-    public func create(_ request: HTTP.Body.Media) async throws(Google.Gmail.Failure) -> Google.Gmail.Message {
-        try await self.contract.users.messages.send.upload.create(userId: self.userId, request)
+    public func create(_ query: GoogleGmailContracts.API.Users.Messages.Send.Upload.Request.CreateQuery, _ request: HTTP.Body.Media) async throws(Google.Gmail.Failure) -> Google.Gmail.Message {
+        try await self.contract.users.messages.send.upload.create(userId: self.userId, query, request)
     }
 }

@@ -1,7 +1,11 @@
 public import Coder
 import Coder_Macros
+public import Form
+import Form_IETF_RFC_4648
+public import Form_Macros
 public import Google_Gmail_Types
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 public import IETF_RFC_4648
@@ -15,12 +19,22 @@ extension GoogleGmailContracts.API.Users.Settings.SendAs {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct SmimeInfo: SmimeInfo.Interface, Sendable {
         public protocol Interface {
-            func get(userId: String, sendAsEmail: String, id: String) async throws(Google.Gmail.Failure) -> Google.Gmail.SmimeInfo
+            func get(
+                userId: String,
+                sendAsEmail: String,
+                id: String,
+                _ query: GoogleGmailContracts.API.Users.Settings.SendAs.SmimeInfo.Request.GetQuery
+            ) async throws(Google.Gmail.Failure) -> Google.Gmail.SmimeInfo
             func delete(userId: String, sendAsEmail: String, id: String) async throws(Google.Gmail.Failure)
-            func list(userId: String, sendAsEmail: String) async throws(Google.Gmail.Failure) -> Google.Gmail.ListSmimeInfoResponse
+            func list(
+                userId: String,
+                sendAsEmail: String,
+                _ query: GoogleGmailContracts.API.Users.Settings.SendAs.SmimeInfo.Request.ListQuery
+            ) async throws(Google.Gmail.Failure) -> Google.Gmail.ListSmimeInfoResponse
             func create(
                 userId: String,
                 sendAsEmail: String,
+                _ query: GoogleGmailContracts.API.Users.Settings.SendAs.SmimeInfo.Request.CreateQuery,
                 _ request: GoogleGmailContracts.API.Users.Settings.SendAs.SmimeInfo.Request.Create
             ) async throws(Google.Gmail.Failure) -> Google.Gmail.SmimeInfo
             func setDefault(userId: String, sendAsEmail: String, id: String) async throws(Google.Gmail.Failure)
@@ -40,6 +54,7 @@ extension GoogleGmailContracts.API.Users.Settings.SendAs.SmimeInfo.Get: HTTP.Ope
         \.sendAsEmail
         "smimeInfo"
         \.id
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Settings.SendAs.SmimeInfo.Request.GetQuery.self)
     }
 }
 
@@ -65,6 +80,7 @@ extension GoogleGmailContracts.API.Users.Settings.SendAs.SmimeInfo.List: HTTP.Op
         "settings/sendAs"
         \.sendAsEmail
         "smimeInfo"
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Settings.SendAs.SmimeInfo.Request.ListQuery.self)
     }
 }
 
@@ -77,6 +93,7 @@ extension GoogleGmailContracts.API.Users.Settings.SendAs.SmimeInfo.Create: HTTP.
         "settings/sendAs"
         \.sendAsEmail
         "smimeInfo"
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Settings.SendAs.SmimeInfo.Request.CreateQuery.self)
         HTTP.Body.json(GoogleGmailContracts.API.Users.Settings.SendAs.SmimeInfo.Request.Create.self)
     }
 }
@@ -97,6 +114,39 @@ extension GoogleGmailContracts.API.Users.Settings.SendAs.SmimeInfo.SetDefault: H
 
 extension GoogleGmailContracts.API.Users.Settings.SendAs.SmimeInfo {
     public enum Request {}
+}
+
+extension GoogleGmailContracts.API.Users.Settings.SendAs.SmimeInfo.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Settings.SendAs.SmimeInfo.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Settings.SendAs.SmimeInfo.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleGmailContracts.API.Users.Settings.SendAs.SmimeInfo.Request {

@@ -1,6 +1,9 @@
 import Coder_Macros
+public import Form
+public import Form_Macros
 public import Google_Gmail_Types
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -12,11 +15,25 @@ extension GoogleGmailContracts.API.Users {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Labels: Labels.Interface, Sendable {
         public protocol Interface {
-            func list(userId: String) async throws(Google.Gmail.Failure) -> Google.Gmail.ListLabelsResponse
-            func create(userId: String, _ request: GoogleGmailContracts.API.Users.Labels.Request.Create) async throws(Google.Gmail.Failure) -> Google.Gmail.Label
-            func get(userId: String, id: String) async throws(Google.Gmail.Failure) -> Google.Gmail.Label
-            func replace(userId: String, id: String, _ request: GoogleGmailContracts.API.Users.Labels.Request.Replace) async throws(Google.Gmail.Failure) -> Google.Gmail.Label
-            func update(userId: String, id: String, _ request: GoogleGmailContracts.API.Users.Labels.Request.Update) async throws(Google.Gmail.Failure) -> Google.Gmail.Label
+            func list(userId: String, _ query: GoogleGmailContracts.API.Users.Labels.Request.ListQuery) async throws(Google.Gmail.Failure) -> Google.Gmail.ListLabelsResponse
+            func create(
+                userId: String,
+                _ query: GoogleGmailContracts.API.Users.Labels.Request.CreateQuery,
+                _ request: GoogleGmailContracts.API.Users.Labels.Request.Create
+            ) async throws(Google.Gmail.Failure) -> Google.Gmail.Label
+            func get(userId: String, id: String, _ query: GoogleGmailContracts.API.Users.Labels.Request.GetQuery) async throws(Google.Gmail.Failure) -> Google.Gmail.Label
+            func replace(
+                userId: String,
+                id: String,
+                _ query: GoogleGmailContracts.API.Users.Labels.Request.ReplaceQuery,
+                _ request: GoogleGmailContracts.API.Users.Labels.Request.Replace
+            ) async throws(Google.Gmail.Failure) -> Google.Gmail.Label
+            func update(
+                userId: String,
+                id: String,
+                _ query: GoogleGmailContracts.API.Users.Labels.Request.UpdateQuery,
+                _ request: GoogleGmailContracts.API.Users.Labels.Request.Update
+            ) async throws(Google.Gmail.Failure) -> Google.Gmail.Label
             func delete(userId: String, id: String) async throws(Google.Gmail.Failure)
         }
     }
@@ -31,6 +48,7 @@ extension GoogleGmailContracts.API.Users.Labels.List: HTTP.Operation {
         "gmail/v1/users"
         \.userId
         "labels"
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Labels.Request.ListQuery.self)
     }
 }
 
@@ -41,6 +59,7 @@ extension GoogleGmailContracts.API.Users.Labels.Create: HTTP.Operation {
         "gmail/v1/users"
         \.userId
         "labels"
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Labels.Request.CreateQuery.self)
         HTTP.Body.json(GoogleGmailContracts.API.Users.Labels.Request.Create.self)
     }
 }
@@ -53,6 +72,7 @@ extension GoogleGmailContracts.API.Users.Labels.Get: HTTP.Operation {
         \.userId
         "labels"
         \.id
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Labels.Request.GetQuery.self)
     }
 }
 
@@ -64,6 +84,7 @@ extension GoogleGmailContracts.API.Users.Labels.Replace: HTTP.Operation {
         \.userId
         "labels"
         \.id
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Labels.Request.ReplaceQuery.self)
         HTTP.Body.json(GoogleGmailContracts.API.Users.Labels.Request.Replace.self)
     }
 }
@@ -76,6 +97,7 @@ extension GoogleGmailContracts.API.Users.Labels.Update: HTTP.Operation {
         \.userId
         "labels"
         \.id
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Labels.Request.UpdateQuery.self)
         HTTP.Body.json(GoogleGmailContracts.API.Users.Labels.Request.Update.self)
     }
 }
@@ -93,6 +115,28 @@ extension GoogleGmailContracts.API.Users.Labels.Delete: HTTP.Acknowledged {
 
 extension GoogleGmailContracts.API.Users.Labels {
     public enum Request {}
+}
+
+extension GoogleGmailContracts.API.Users.Labels.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Labels.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleGmailContracts.API.Users.Labels.Request {
@@ -142,6 +186,28 @@ extension GoogleGmailContracts.API.Users.Labels.Request {
 }
 
 extension GoogleGmailContracts.API.Users.Labels.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Labels.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ReplaceQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Labels.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Replace: Hashable, Sendable, JSON.Coded {
         public var color: Google.Gmail.LabelColor?
@@ -183,6 +249,17 @@ extension GoogleGmailContracts.API.Users.Labels.Request {
             self.threadsTotal = threadsTotal
             self.threadsUnread = threadsUnread
             self.type = type
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Labels.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct UpdateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

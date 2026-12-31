@@ -25,6 +25,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -128,6 +136,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -225,6 +241,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -285,6 +309,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -357,6 +389,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -459,6 +499,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -549,6 +597,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -780,6 +836,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -849,6 +913,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -964,6 +1036,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -1020,6 +1100,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -1107,6 +1195,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -1182,6 +1278,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -1370,6 +1474,14 @@
             }
           },
           {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "uploadType",
             "in": "query",
             "description": "The upload protocol: media.",
@@ -1468,6 +1580,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -1557,6 +1677,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -1796,6 +1924,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -1859,6 +1995,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -1919,6 +2063,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -1991,6 +2143,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -2060,6 +2220,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -2171,6 +2339,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -2374,6 +2550,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -2539,6 +2723,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -2635,6 +2827,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -2762,6 +2962,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -2877,6 +3085,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -3100,6 +3316,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -3183,6 +3407,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -3261,6 +3493,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -3370,6 +3610,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -3467,6 +3715,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -3653,6 +3909,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -3719,6 +3983,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -3791,6 +4063,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -3893,6 +4173,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -3983,6 +4271,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -4199,6 +4495,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -4259,6 +4563,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -4330,6 +4642,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -4398,6 +4718,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -4449,6 +4777,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -4495,6 +4831,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -4547,6 +4891,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -4593,6 +4945,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -4645,6 +5005,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -4691,6 +5059,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -4743,6 +5119,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -4789,6 +5173,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -4840,6 +5232,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -4906,6 +5306,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -4961,6 +5369,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -5022,6 +5438,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -5132,6 +5556,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -5202,6 +5634,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -5271,6 +5711,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -5331,6 +5779,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -5393,6 +5849,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -5453,6 +5917,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -5566,6 +6038,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -5616,6 +6096,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -5672,6 +6160,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -5763,6 +6259,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -5824,6 +6328,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -5884,6 +6396,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -5990,6 +6510,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -6040,6 +6568,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -6096,6 +6632,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -6187,6 +6731,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -6237,6 +6789,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -6293,6 +6853,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -6353,6 +6921,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -6449,6 +7025,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -6558,6 +7142,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -6677,6 +7269,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -6741,6 +7341,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -6880,6 +7488,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -7052,6 +7668,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -7123,6 +7747,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -7200,6 +7832,14 @@
               "type": "string",
               "default": "me"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -7260,6 +7900,14 @@
             "schema": {
               "type": "string",
               "default": "me"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],

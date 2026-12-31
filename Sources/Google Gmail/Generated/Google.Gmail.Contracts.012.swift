@@ -23,6 +23,7 @@ extension GoogleGmailContracts.API.Users.Messages.Send {
         public protocol Interface {
             func create(
                 userId: String,
+                _ query: GoogleGmailContracts.API.Users.Messages.Send.Resumable.Request.CreateQuery,
                 _ headers: GoogleGmailContracts.API.Users.Messages.Send.Resumable.Request.CreateHeaders,
                 _ request: GoogleGmailContracts.API.Users.Messages.Send.Resumable.Request.Create
             ) async throws(Google.Gmail.Failure) -> HTTP.Reply.Message<GoogleGmailContracts.API.Users.Messages.Send.Resumable.Reply.CreateHeaders, HTTP.Reply.Nothing>
@@ -40,6 +41,7 @@ extension GoogleGmailContracts.API.Users.Messages.Send.Resumable.Create: HTTP.Op
         \.userId
         "messages/send"
         HTTP.Query.Pair("uploadType", "resumable")
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Messages.Send.Resumable.Request.CreateQuery.self)
         HTTP.Header.record(GoogleGmailContracts.API.Users.Messages.Send.Resumable.Request.CreateHeaders.self)
         HTTP.Body.json(GoogleGmailContracts.API.Users.Messages.Send.Resumable.Request.Create.self)
     }
@@ -59,7 +61,18 @@ extension GoogleGmailContracts.API.Users.Messages.Send.Resumable {
 }
 
 extension GoogleGmailContracts.API.Users.Messages.Send.Resumable.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Messages.Send.Resumable.Request {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xUploadContentType: String?
         public var xUploadContentLength: Int64?
 
@@ -121,7 +134,7 @@ extension GoogleGmailContracts.API.Users.Messages.Send.Resumable {
 }
 
 extension GoogleGmailContracts.API.Users.Messages.Send.Resumable.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var location: String
 
         public init(location: String) {

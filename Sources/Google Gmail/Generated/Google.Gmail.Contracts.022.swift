@@ -1,6 +1,9 @@
 import Coder_Macros
+public import Form
+public import Form_Macros
 public import Google_Gmail_Types
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -12,8 +15,12 @@ extension GoogleGmailContracts.API.Users.Settings {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct AutoForwarding: AutoForwarding.Interface, Sendable {
         public protocol Interface {
-            func get(userId: String) async throws(Google.Gmail.Failure) -> Google.Gmail.AutoForwarding
-            func replace(userId: String, _ request: GoogleGmailContracts.API.Users.Settings.AutoForwarding.Request.Replace) async throws(Google.Gmail.Failure) -> Google.Gmail.AutoForwarding
+            func get(userId: String, _ query: GoogleGmailContracts.API.Users.Settings.AutoForwarding.Request.GetQuery) async throws(Google.Gmail.Failure) -> Google.Gmail.AutoForwarding
+            func replace(
+                userId: String,
+                _ query: GoogleGmailContracts.API.Users.Settings.AutoForwarding.Request.ReplaceQuery,
+                _ request: GoogleGmailContracts.API.Users.Settings.AutoForwarding.Request.Replace
+            ) async throws(Google.Gmail.Failure) -> Google.Gmail.AutoForwarding
         }
     }
 }
@@ -27,6 +34,7 @@ extension GoogleGmailContracts.API.Users.Settings.AutoForwarding.Get: HTTP.Opera
         "gmail/v1/users"
         \.userId
         "settings/autoForwarding"
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Settings.AutoForwarding.Request.GetQuery.self)
     }
 }
 
@@ -37,12 +45,35 @@ extension GoogleGmailContracts.API.Users.Settings.AutoForwarding.Replace: HTTP.O
         "gmail/v1/users"
         \.userId
         "settings/autoForwarding"
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Settings.AutoForwarding.Request.ReplaceQuery.self)
         HTTP.Body.json(GoogleGmailContracts.API.Users.Settings.AutoForwarding.Request.Replace.self)
     }
 }
 
 extension GoogleGmailContracts.API.Users.Settings.AutoForwarding {
     public enum Request {}
+}
+
+extension GoogleGmailContracts.API.Users.Settings.AutoForwarding.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Settings.AutoForwarding.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ReplaceQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleGmailContracts.API.Users.Settings.AutoForwarding.Request {

@@ -1,6 +1,9 @@
 import Coder_Macros
+public import Form
+public import Form_Macros
 public import Google_Gmail_Types
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -12,9 +15,13 @@ extension GoogleGmailContracts.API.Users.Settings {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Delegates: Delegates.Interface, Sendable {
         public protocol Interface {
-            func list(userId: String) async throws(Google.Gmail.Failure) -> Google.Gmail.ListDelegatesResponse
-            func create(userId: String, _ request: GoogleGmailContracts.API.Users.Settings.Delegates.Request.Create) async throws(Google.Gmail.Failure) -> Google.Gmail.Delegate
-            func get(userId: String, delegateEmail: String) async throws(Google.Gmail.Failure) -> Google.Gmail.Delegate
+            func list(userId: String, _ query: GoogleGmailContracts.API.Users.Settings.Delegates.Request.ListQuery) async throws(Google.Gmail.Failure) -> Google.Gmail.ListDelegatesResponse
+            func create(
+                userId: String,
+                _ query: GoogleGmailContracts.API.Users.Settings.Delegates.Request.CreateQuery,
+                _ request: GoogleGmailContracts.API.Users.Settings.Delegates.Request.Create
+            ) async throws(Google.Gmail.Failure) -> Google.Gmail.Delegate
+            func get(userId: String, delegateEmail: String, _ query: GoogleGmailContracts.API.Users.Settings.Delegates.Request.GetQuery) async throws(Google.Gmail.Failure) -> Google.Gmail.Delegate
             func delete(userId: String, delegateEmail: String) async throws(Google.Gmail.Failure)
         }
     }
@@ -29,6 +36,7 @@ extension GoogleGmailContracts.API.Users.Settings.Delegates.List: HTTP.Operation
         "gmail/v1/users"
         \.userId
         "settings/delegates"
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Settings.Delegates.Request.ListQuery.self)
     }
 }
 
@@ -39,6 +47,7 @@ extension GoogleGmailContracts.API.Users.Settings.Delegates.Create: HTTP.Operati
         "gmail/v1/users"
         \.userId
         "settings/delegates"
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Settings.Delegates.Request.CreateQuery.self)
         HTTP.Body.json(GoogleGmailContracts.API.Users.Settings.Delegates.Request.Create.self)
     }
 }
@@ -51,6 +60,7 @@ extension GoogleGmailContracts.API.Users.Settings.Delegates.Get: HTTP.Operation 
         \.userId
         "settings/delegates"
         \.delegateEmail
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Settings.Delegates.Request.GetQuery.self)
     }
 }
 
@@ -70,6 +80,28 @@ extension GoogleGmailContracts.API.Users.Settings.Delegates {
 }
 
 extension GoogleGmailContracts.API.Users.Settings.Delegates.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Settings.Delegates.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Settings.Delegates.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
         @Named("delegateEmail")
@@ -80,6 +112,17 @@ extension GoogleGmailContracts.API.Users.Settings.Delegates.Request {
         public init(delegateEmail: String? = nil, verificationStatus: GoogleGmailContracts.API.Users.Settings.Delegates.Request.Create.VerificationStatus? = nil) {
             self.delegateEmail = delegateEmail
             self.verificationStatus = verificationStatus
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Settings.Delegates.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

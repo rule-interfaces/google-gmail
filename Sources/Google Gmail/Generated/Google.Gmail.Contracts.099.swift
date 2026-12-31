@@ -15,11 +15,16 @@ extension Google.Gmail.Path.User.Settings.Alias {
 }
 
 extension Google.Gmail.Path.User.Settings.Alias.SmimeInfo {
-    public func list() async throws(Google.Gmail.Failure) -> Google.Gmail.ListSmimeInfoResponse {
-        try await self.contract.users.settings.sendAs.smimeInfo.list(userId: self.userId, sendAsEmail: self.sendAsEmail)
+    public func list(fields: String? = nil) async throws(Google.Gmail.Failure) -> Google.Gmail.ListSmimeInfoResponse {
+        try await self.contract.users.settings.sendAs.smimeInfo.list(
+            userId: self.userId,
+            sendAsEmail: self.sendAsEmail,
+            GoogleGmailContracts.API.Users.Settings.SendAs.SmimeInfo.Request.ListQuery(fields: fields)
+        )
     }
 
     public func create(
+        fields: String? = nil,
         encryptedKeyPassword: String? = nil,
         expiration: Coder::Coder.Text<Int64>? = nil,
         id: String? = nil,
@@ -31,6 +36,7 @@ extension Google.Gmail.Path.User.Settings.Alias.SmimeInfo {
         try await self.contract.users.settings.sendAs.smimeInfo.create(
             userId: self.userId,
             sendAsEmail: self.sendAsEmail,
+            GoogleGmailContracts.API.Users.Settings.SendAs.SmimeInfo.Request.CreateQuery(fields: fields),
             GoogleGmailContracts.API.Users.Settings.SendAs.SmimeInfo.Request.Create(
                 encryptedKeyPassword: encryptedKeyPassword,
                 expiration: expiration,

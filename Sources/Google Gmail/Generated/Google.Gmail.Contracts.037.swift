@@ -1,6 +1,9 @@
 import Coder_Macros
+public import Form
+public import Form_Macros
 public import Google_Gmail_Types
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -20,7 +23,11 @@ extension GoogleGmailContracts.API {
             var settings: GoogleGmailContracts.API.Users.Settings { get }
             var threads: GoogleGmailContracts.API.Users.Threads { get }
             func stop(userId: String) async throws(Google.Gmail.Failure)
-            func watch(userId: String, _ request: GoogleGmailContracts.API.Users.Request.Watch) async throws(Google.Gmail.Failure) -> Google.Gmail.WatchResponse
+            func watch(
+                userId: String,
+                _ query: GoogleGmailContracts.API.Users.Request.WatchQuery,
+                _ request: GoogleGmailContracts.API.Users.Request.Watch
+            ) async throws(Google.Gmail.Failure) -> Google.Gmail.WatchResponse
         }
     }
 }
@@ -44,12 +51,24 @@ extension GoogleGmailContracts.API.Users.Watch: HTTP.Operation {
         "gmail/v1/users"
         \.userId
         "watch"
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Request.WatchQuery.self)
         HTTP.Body.json(GoogleGmailContracts.API.Users.Request.Watch.self)
     }
 }
 
 extension GoogleGmailContracts.API.Users {
     public enum Request {}
+}
+
+extension GoogleGmailContracts.API.Users.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct WatchQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleGmailContracts.API.Users.Request {

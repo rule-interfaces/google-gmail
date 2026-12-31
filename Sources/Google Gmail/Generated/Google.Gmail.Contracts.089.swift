@@ -13,8 +13,12 @@ extension Google.Gmail.Path.User.Settings.Cse {
 }
 
 extension Google.Gmail.Path.User.Settings.Cse.Identity {
-    public func get() async throws(Google.Gmail.Failure) -> Google.Gmail.CseIdentity {
-        try await self.contract.users.settings.cse.identities.get(userId: self.userId, cseEmailAddress: self.cseEmailAddress)
+    public func get(fields: String? = nil) async throws(Google.Gmail.Failure) -> Google.Gmail.CseIdentity {
+        try await self.contract.users.settings.cse.identities.get(
+            userId: self.userId,
+            cseEmailAddress: self.cseEmailAddress,
+            GoogleGmailContracts.API.Users.Settings.Cse.Identities.Request.GetQuery(fields: fields)
+        )
     }
 
     public func update(

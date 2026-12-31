@@ -15,16 +15,32 @@ extension Google.Gmail.Path.User.Drafts.Send {
 
 extension Google.Gmail.Path.User.Drafts.Send.Resumable {
     public func create(
-        _ headers: GoogleGmailContracts.API.Users.Drafts.Send.Resumable.Request.CreateHeaders,
-        _ request: GoogleGmailContracts.API.Users.Drafts.Send.Resumable.Request.Create
+        fields: String? = nil,
+        id: String? = nil,
+        message: Google.Gmail.Message? = nil,
+        xUploadContentType: String? = nil,
+        xUploadContentLength: Int64? = nil
     ) async throws(Google.Gmail.Failure) {
-        _ = try await self.contract.users.drafts.send.resumable.create(userId: self.userId, headers, request)
+        _ = try await self.contract.users.drafts.send.resumable.create(
+            userId: self.userId,
+            GoogleGmailContracts.API.Users.Drafts.Send.Resumable.Request.CreateQuery(fields: fields),
+            GoogleGmailContracts.API.Users.Drafts.Send.Resumable.Request.CreateHeaders(xUploadContentType: xUploadContentType, xUploadContentLength: xUploadContentLength),
+            GoogleGmailContracts.API.Users.Drafts.Send.Resumable.Request.Create(id: id, message: message)
+        )
     }
 
     public func createReply(
-        _ headers: GoogleGmailContracts.API.Users.Drafts.Send.Resumable.Request.CreateHeaders,
-        _ request: GoogleGmailContracts.API.Users.Drafts.Send.Resumable.Request.Create
+        fields: String? = nil,
+        id: String? = nil,
+        message: Google.Gmail.Message? = nil,
+        xUploadContentType: String? = nil,
+        xUploadContentLength: Int64? = nil
     ) async throws(Google.Gmail.Failure) -> HTTP.Reply.Message<GoogleGmailContracts.API.Users.Drafts.Send.Resumable.Reply.CreateHeaders, HTTP.Reply.Nothing> {
-        try await self.contract.users.drafts.send.resumable.create(userId: self.userId, headers, request)
+        try await self.contract.users.drafts.send.resumable.create(
+            userId: self.userId,
+            GoogleGmailContracts.API.Users.Drafts.Send.Resumable.Request.CreateQuery(fields: fields),
+            GoogleGmailContracts.API.Users.Drafts.Send.Resumable.Request.CreateHeaders(xUploadContentType: xUploadContentType, xUploadContentLength: xUploadContentLength),
+            GoogleGmailContracts.API.Users.Drafts.Send.Resumable.Request.Create(id: id, message: message)
+        )
     }
 }

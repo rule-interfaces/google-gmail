@@ -18,9 +18,14 @@ extension GoogleGmailContracts.API.Users {
             func get(userId: String, id: String, _ query: GoogleGmailContracts.API.Users.Threads.Request.GetQuery) async throws(Google.Gmail.Failure) -> Google.Gmail.Thread
             func delete(userId: String, id: String) async throws(Google.Gmail.Failure)
             func list(userId: String, _ query: GoogleGmailContracts.API.Users.Threads.Request.ListQuery) async throws(Google.Gmail.Failure) -> Google.Gmail.ListThreadsResponse
-            func modify(userId: String, id: String, _ request: GoogleGmailContracts.API.Users.Threads.Request.Modify) async throws(Google.Gmail.Failure) -> Google.Gmail.Thread
-            func trash(userId: String, id: String) async throws(Google.Gmail.Failure) -> Google.Gmail.Thread
-            func untrash(userId: String, id: String) async throws(Google.Gmail.Failure) -> Google.Gmail.Thread
+            func modify(
+                userId: String,
+                id: String,
+                _ query: GoogleGmailContracts.API.Users.Threads.Request.ModifyQuery,
+                _ request: GoogleGmailContracts.API.Users.Threads.Request.Modify
+            ) async throws(Google.Gmail.Failure) -> Google.Gmail.Thread
+            func trash(userId: String, id: String, _ query: GoogleGmailContracts.API.Users.Threads.Request.TrashQuery) async throws(Google.Gmail.Failure) -> Google.Gmail.Thread
+            func untrash(userId: String, id: String, _ query: GoogleGmailContracts.API.Users.Threads.Request.UntrashQuery) async throws(Google.Gmail.Failure) -> Google.Gmail.Thread
         }
     }
 }
@@ -70,6 +75,7 @@ extension GoogleGmailContracts.API.Users.Threads.Modify: HTTP.Operation {
         "threads"
         \.id
         "modify"
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Threads.Request.ModifyQuery.self)
         HTTP.Body.json(GoogleGmailContracts.API.Users.Threads.Request.Modify.self)
     }
 }
@@ -83,6 +89,7 @@ extension GoogleGmailContracts.API.Users.Threads.Trash: HTTP.Operation {
         "threads"
         \.id
         "trash"
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Threads.Request.TrashQuery.self)
     }
 }
 
@@ -95,6 +102,7 @@ extension GoogleGmailContracts.API.Users.Threads.Untrash: HTTP.Operation {
         "threads"
         \.id
         "untrash"
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Threads.Request.UntrashQuery.self)
     }
 }
 
@@ -108,10 +116,12 @@ extension GoogleGmailContracts.API.Users.Threads.Request {
         public var format: GoogleGmailContracts.API.Users.Threads.Request.GetQuery.Format?
         @Named("metadataHeaders")
         public var metadataHeaders: [String]?
+        public var fields: String?
 
-        public init(format: GoogleGmailContracts.API.Users.Threads.Request.GetQuery.Format? = nil, metadataHeaders: [String]? = nil) {
+        public init(format: GoogleGmailContracts.API.Users.Threads.Request.GetQuery.Format? = nil, metadataHeaders: [String]? = nil, fields: String? = nil) {
             self.format = format
             self.metadataHeaders = metadataHeaders
+            self.fields = fields
         }
     }
 }
@@ -128,13 +138,26 @@ extension GoogleGmailContracts.API.Users.Threads.Request {
         @Named("pageToken")
         public var pageToken: String?
         public var q: String?
+        public var fields: String?
 
-        public init(includeSpamTrash: Bool? = nil, labelIds: [String]? = nil, maxResults: UInt32? = nil, pageToken: String? = nil, q: String? = nil) {
+        public init(includeSpamTrash: Bool? = nil, labelIds: [String]? = nil, maxResults: UInt32? = nil, pageToken: String? = nil, q: String? = nil, fields: String? = nil) {
             self.includeSpamTrash = includeSpamTrash
             self.labelIds = labelIds
             self.maxResults = maxResults
             self.pageToken = pageToken
             self.q = q
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Threads.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ModifyQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -150,6 +173,28 @@ extension GoogleGmailContracts.API.Users.Threads.Request {
         public init(addLabelIds: [String]? = nil, removeLabelIds: [String]? = nil) {
             self.addLabelIds = addLabelIds
             self.removeLabelIds = removeLabelIds
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Threads.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct TrashQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Threads.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct UntrashQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

@@ -16,16 +16,34 @@ extension Google.Gmail.Path.User.Draft {
 
 extension Google.Gmail.Path.User.Draft.Resumable {
     public func replace(
-        _ headers: GoogleGmailContracts.API.Users.Drafts.Resumable.Request.ReplaceHeaders,
-        _ request: GoogleGmailContracts.API.Users.Drafts.Resumable.Request.Replace
+        fields: String? = nil,
+        id: String? = nil,
+        message: Google.Gmail.Message? = nil,
+        xUploadContentType: String? = nil,
+        xUploadContentLength: Int64? = nil
     ) async throws(Google.Gmail.Failure) {
-        _ = try await self.contract.users.drafts.resumable.replace(userId: self.userId, id: self.id, headers, request)
+        _ = try await self.contract.users.drafts.resumable.replace(
+            userId: self.userId,
+            id: self.id,
+            GoogleGmailContracts.API.Users.Drafts.Resumable.Request.ReplaceQuery(fields: fields),
+            GoogleGmailContracts.API.Users.Drafts.Resumable.Request.ReplaceHeaders(xUploadContentType: xUploadContentType, xUploadContentLength: xUploadContentLength),
+            GoogleGmailContracts.API.Users.Drafts.Resumable.Request.Replace(id: id, message: message)
+        )
     }
 
     public func replaceReply(
-        _ headers: GoogleGmailContracts.API.Users.Drafts.Resumable.Request.ReplaceHeaders,
-        _ request: GoogleGmailContracts.API.Users.Drafts.Resumable.Request.Replace
+        fields: String? = nil,
+        id: String? = nil,
+        message: Google.Gmail.Message? = nil,
+        xUploadContentType: String? = nil,
+        xUploadContentLength: Int64? = nil
     ) async throws(Google.Gmail.Failure) -> HTTP.Reply.Message<GoogleGmailContracts.API.Users.Drafts.Resumable.Reply.ReplaceHeaders, HTTP.Reply.Nothing> {
-        try await self.contract.users.drafts.resumable.replace(userId: self.userId, id: self.id, headers, request)
+        try await self.contract.users.drafts.resumable.replace(
+            userId: self.userId,
+            id: self.id,
+            GoogleGmailContracts.API.Users.Drafts.Resumable.Request.ReplaceQuery(fields: fields),
+            GoogleGmailContracts.API.Users.Drafts.Resumable.Request.ReplaceHeaders(xUploadContentType: xUploadContentType, xUploadContentLength: xUploadContentLength),
+            GoogleGmailContracts.API.Users.Drafts.Resumable.Request.Replace(id: id, message: message)
+        )
     }
 }

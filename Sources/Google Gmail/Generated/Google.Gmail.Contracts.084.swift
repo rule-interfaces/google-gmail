@@ -12,12 +12,19 @@ extension Google.Gmail.Path.User.Settings {
 }
 
 extension Google.Gmail.Path.User.Settings.Pop {
-    public func get() async throws(Google.Gmail.Failure) -> Google.Gmail.PopSettings { try await self.contract.users.settings.pop.get(userId: self.userId) }
+    public func get(fields: String? = nil) async throws(Google.Gmail.Failure) -> Google.Gmail.PopSettings {
+        try await self.contract.users.settings.pop.get(userId: self.userId, GoogleGmailContracts.API.Users.Settings.Pop.Request.GetQuery(fields: fields))
+    }
 
     public func replace(
+        fields: String? = nil,
         accessWindow: GoogleGmailContracts.API.Users.Settings.Pop.Request.Replace.AccessWindow? = nil,
         disposition: GoogleGmailContracts.API.Users.Settings.Pop.Request.Replace.Disposition? = nil
     ) async throws(Google.Gmail.Failure) -> Google.Gmail.PopSettings {
-        try await self.contract.users.settings.pop.replace(userId: self.userId, GoogleGmailContracts.API.Users.Settings.Pop.Request.Replace(accessWindow: accessWindow, disposition: disposition))
+        try await self.contract.users.settings.pop.replace(
+            userId: self.userId,
+            GoogleGmailContracts.API.Users.Settings.Pop.Request.ReplaceQuery(fields: fields),
+            GoogleGmailContracts.API.Users.Settings.Pop.Request.Replace(accessWindow: accessWindow, disposition: disposition)
+        )
     }
 }

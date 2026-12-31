@@ -12,9 +12,12 @@ extension Google.Gmail.Path.User.Settings {
 }
 
 extension Google.Gmail.Path.User.Settings.SendAs {
-    public func list() async throws(Google.Gmail.Failure) -> Google.Gmail.ListSendAsResponse { try await self.contract.users.settings.sendAs.list(userId: self.userId) }
+    public func list(fields: String? = nil) async throws(Google.Gmail.Failure) -> Google.Gmail.ListSendAsResponse {
+        try await self.contract.users.settings.sendAs.list(userId: self.userId, GoogleGmailContracts.API.Users.Settings.SendAs.Request.ListQuery(fields: fields))
+    }
 
     public func create(
+        fields: String? = nil,
         displayName: String? = nil,
         isDefault: Bool? = nil,
         isPrimary: Bool? = nil,
@@ -27,6 +30,7 @@ extension Google.Gmail.Path.User.Settings.SendAs {
     ) async throws(Google.Gmail.Failure) -> Google.Gmail.SendAs {
         try await self.contract.users.settings.sendAs.create(
             userId: self.userId,
+            GoogleGmailContracts.API.Users.Settings.SendAs.Request.CreateQuery(fields: fields),
             GoogleGmailContracts.API.Users.Settings.SendAs.Request.Create(
                 displayName: displayName,
                 isDefault: isDefault,

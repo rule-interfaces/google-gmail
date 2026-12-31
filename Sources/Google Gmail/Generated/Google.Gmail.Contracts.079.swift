@@ -12,9 +12,12 @@ extension Google.Gmail.Path.User {
 }
 
 extension Google.Gmail.Path.User.Labels {
-    public func list() async throws(Google.Gmail.Failure) -> Google.Gmail.ListLabelsResponse { try await self.contract.users.labels.list(userId: self.userId) }
+    public func list(fields: String? = nil) async throws(Google.Gmail.Failure) -> Google.Gmail.ListLabelsResponse {
+        try await self.contract.users.labels.list(userId: self.userId, GoogleGmailContracts.API.Users.Labels.Request.ListQuery(fields: fields))
+    }
 
     public func create(
+        fields: String? = nil,
         color: Google.Gmail.LabelColor? = nil,
         id: String? = nil,
         labelListVisibility: GoogleGmailContracts.API.Users.Labels.Request.Create.LabelListVisibility? = nil,
@@ -28,6 +31,7 @@ extension Google.Gmail.Path.User.Labels {
     ) async throws(Google.Gmail.Failure) -> Google.Gmail.Label {
         try await self.contract.users.labels.create(
             userId: self.userId,
+            GoogleGmailContracts.API.Users.Labels.Request.CreateQuery(fields: fields),
             GoogleGmailContracts.API.Users.Labels.Request.Create(
                 color: color,
                 id: id,

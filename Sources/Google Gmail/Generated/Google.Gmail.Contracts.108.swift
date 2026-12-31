@@ -13,9 +13,12 @@ extension Google.Gmail.Path.User {
 }
 
 extension Google.Gmail.Path.User.Label {
-    public func get() async throws(Google.Gmail.Failure) -> Google.Gmail.Label { try await self.contract.users.labels.get(userId: self.userId, id: self.id) }
+    public func get(fields: String? = nil) async throws(Google.Gmail.Failure) -> Google.Gmail.Label {
+        try await self.contract.users.labels.get(userId: self.userId, id: self.id, GoogleGmailContracts.API.Users.Labels.Request.GetQuery(fields: fields))
+    }
 
     public func replace(
+        fields: String? = nil,
         color: Google.Gmail.LabelColor? = nil,
         id: String? = nil,
         labelListVisibility: GoogleGmailContracts.API.Users.Labels.Request.Replace.LabelListVisibility? = nil,
@@ -30,6 +33,7 @@ extension Google.Gmail.Path.User.Label {
         try await self.contract.users.labels.replace(
             userId: self.userId,
             id: self.id,
+            GoogleGmailContracts.API.Users.Labels.Request.ReplaceQuery(fields: fields),
             GoogleGmailContracts.API.Users.Labels.Request.Replace(
                 color: color,
                 id: id,
@@ -46,6 +50,7 @@ extension Google.Gmail.Path.User.Label {
     }
 
     public func update(
+        fields: String? = nil,
         color: Google.Gmail.LabelColor? = nil,
         id: String? = nil,
         labelListVisibility: GoogleGmailContracts.API.Users.Labels.Request.Update.LabelListVisibility? = nil,
@@ -60,6 +65,7 @@ extension Google.Gmail.Path.User.Label {
         try await self.contract.users.labels.update(
             userId: self.userId,
             id: self.id,
+            GoogleGmailContracts.API.Users.Labels.Request.UpdateQuery(fields: fields),
             GoogleGmailContracts.API.Users.Labels.Request.Update(
                 color: color,
                 id: id,

@@ -12,5 +12,7 @@ extension Google.Gmail.Path.User {
 }
 
 extension Google.Gmail.Path.User.Profile {
-    public func get() async throws(Google.Gmail.Failure) -> Google.Gmail.Profile { try await self.contract.users.profile.get(userId: self.userId) }
+    public func get(fields: String? = nil) async throws(Google.Gmail.Failure) -> Google.Gmail.Profile {
+        try await self.contract.users.profile.get(userId: self.userId, GoogleGmailContracts.API.Users.Profile.Request.GetQuery(fields: fields))
+    }
 }

@@ -19,9 +19,18 @@ extension GoogleGmailContracts.API.Users {
             var send: GoogleGmailContracts.API.Users.Drafts.Send { get }
             var resumable: GoogleGmailContracts.API.Users.Drafts.Resumable { get }
             func list(userId: String, _ query: GoogleGmailContracts.API.Users.Drafts.Request.ListQuery) async throws(Google.Gmail.Failure) -> Google.Gmail.ListDraftsResponse
-            func create(userId: String, _ request: GoogleGmailContracts.API.Users.Drafts.Request.Create) async throws(Google.Gmail.Failure) -> Google.Gmail.Draft
+            func create(
+                userId: String,
+                _ query: GoogleGmailContracts.API.Users.Drafts.Request.CreateQuery,
+                _ request: GoogleGmailContracts.API.Users.Drafts.Request.Create
+            ) async throws(Google.Gmail.Failure) -> Google.Gmail.Draft
             func get(userId: String, id: String, _ query: GoogleGmailContracts.API.Users.Drafts.Request.GetQuery) async throws(Google.Gmail.Failure) -> Google.Gmail.Draft
-            func replace(userId: String, id: String, _ request: GoogleGmailContracts.API.Users.Drafts.Request.Replace) async throws(Google.Gmail.Failure) -> Google.Gmail.Draft
+            func replace(
+                userId: String,
+                id: String,
+                _ query: GoogleGmailContracts.API.Users.Drafts.Request.ReplaceQuery,
+                _ request: GoogleGmailContracts.API.Users.Drafts.Request.Replace
+            ) async throws(Google.Gmail.Failure) -> Google.Gmail.Draft
             func delete(userId: String, id: String) async throws(Google.Gmail.Failure)
         }
     }
@@ -47,6 +56,7 @@ extension GoogleGmailContracts.API.Users.Drafts.Create: HTTP.Operation {
         "gmail/v1/users"
         \.userId
         "drafts"
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Drafts.Request.CreateQuery.self)
         HTTP.Body.json(GoogleGmailContracts.API.Users.Drafts.Request.Create.self)
     }
 }
@@ -71,6 +81,7 @@ extension GoogleGmailContracts.API.Users.Drafts.Replace: HTTP.Operation {
         \.userId
         "drafts"
         \.id
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Drafts.Request.ReplaceQuery.self)
         HTTP.Body.json(GoogleGmailContracts.API.Users.Drafts.Request.Replace.self)
     }
 }
@@ -100,12 +111,25 @@ extension GoogleGmailContracts.API.Users.Drafts.Request {
         @Named("pageToken")
         public var pageToken: String?
         public var q: String?
+        public var fields: String?
 
-        public init(includeSpamTrash: Bool? = nil, maxResults: UInt32? = nil, pageToken: String? = nil, q: String? = nil) {
+        public init(includeSpamTrash: Bool? = nil, maxResults: UInt32? = nil, pageToken: String? = nil, q: String? = nil, fields: String? = nil) {
             self.includeSpamTrash = includeSpamTrash
             self.maxResults = maxResults
             self.pageToken = pageToken
             self.q = q
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Drafts.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -127,9 +151,22 @@ extension GoogleGmailContracts.API.Users.Drafts.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         public var format: GoogleGmailContracts.API.Users.Drafts.Request.GetQuery.Format?
+        public var fields: String?
 
-        public init(format: GoogleGmailContracts.API.Users.Drafts.Request.GetQuery.Format? = nil) {
+        public init(format: GoogleGmailContracts.API.Users.Drafts.Request.GetQuery.Format? = nil, fields: String? = nil) {
             self.format = format
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Drafts.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ReplaceQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

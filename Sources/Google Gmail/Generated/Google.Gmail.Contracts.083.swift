@@ -12,9 +12,15 @@ extension Google.Gmail.Path.User.Settings {
 }
 
 extension Google.Gmail.Path.User.Settings.Language {
-    public func get() async throws(Google.Gmail.Failure) -> Google.Gmail.LanguageSettings { try await self.contract.users.settings.language.get(userId: self.userId) }
+    public func get(fields: String? = nil) async throws(Google.Gmail.Failure) -> Google.Gmail.LanguageSettings {
+        try await self.contract.users.settings.language.get(userId: self.userId, GoogleGmailContracts.API.Users.Settings.Language.Request.GetQuery(fields: fields))
+    }
 
-    public func replace(displayLanguage: String? = nil) async throws(Google.Gmail.Failure) -> Google.Gmail.LanguageSettings {
-        try await self.contract.users.settings.language.replace(userId: self.userId, GoogleGmailContracts.API.Users.Settings.Language.Request.Replace(displayLanguage: displayLanguage))
+    public func replace(fields: String? = nil, displayLanguage: String? = nil) async throws(Google.Gmail.Failure) -> Google.Gmail.LanguageSettings {
+        try await self.contract.users.settings.language.replace(
+            userId: self.userId,
+            GoogleGmailContracts.API.Users.Settings.Language.Request.ReplaceQuery(fields: fields),
+            GoogleGmailContracts.API.Users.Settings.Language.Request.Replace(displayLanguage: displayLanguage)
+        )
     }
 }

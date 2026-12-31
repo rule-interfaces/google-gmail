@@ -18,11 +18,19 @@ extension Google.Gmail.Path.User.History {
         labelId: String? = nil,
         maxResults: UInt32? = nil,
         pageToken: String? = nil,
-        startHistoryId: Coder::Coder.Text<UInt64>? = nil
+        startHistoryId: Coder::Coder.Text<UInt64>? = nil,
+        fields: String? = nil
     ) async throws(Google.Gmail.Failure) -> Google.Gmail.ListHistoryResponse {
         try await self.contract.users.history.list(
             userId: self.userId,
-            GoogleGmailContracts.API.Users.History.Request.ListQuery(historyTypes: historyTypes, labelId: labelId, maxResults: maxResults, pageToken: pageToken, startHistoryId: startHistoryId)
+            GoogleGmailContracts.API.Users.History.Request.ListQuery(
+                historyTypes: historyTypes,
+                labelId: labelId,
+                maxResults: maxResults,
+                pageToken: pageToken,
+                startHistoryId: startHistoryId,
+                fields: fields
+            )
         )
     }
 }

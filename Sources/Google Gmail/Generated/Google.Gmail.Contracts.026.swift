@@ -1,7 +1,10 @@
 public import Coder
 import Coder_Macros
+public import Form
+public import Form_Macros
 public import Google_Gmail_Types
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -13,8 +16,12 @@ extension GoogleGmailContracts.API.Users.Settings {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Vacation: Vacation.Interface, Sendable {
         public protocol Interface {
-            func get(userId: String) async throws(Google.Gmail.Failure) -> Google.Gmail.VacationSettings
-            func replace(userId: String, _ request: GoogleGmailContracts.API.Users.Settings.Vacation.Request.Replace) async throws(Google.Gmail.Failure) -> Google.Gmail.VacationSettings
+            func get(userId: String, _ query: GoogleGmailContracts.API.Users.Settings.Vacation.Request.GetQuery) async throws(Google.Gmail.Failure) -> Google.Gmail.VacationSettings
+            func replace(
+                userId: String,
+                _ query: GoogleGmailContracts.API.Users.Settings.Vacation.Request.ReplaceQuery,
+                _ request: GoogleGmailContracts.API.Users.Settings.Vacation.Request.Replace
+            ) async throws(Google.Gmail.Failure) -> Google.Gmail.VacationSettings
         }
     }
 }
@@ -28,6 +35,7 @@ extension GoogleGmailContracts.API.Users.Settings.Vacation.Get: HTTP.Operation {
         "gmail/v1/users"
         \.userId
         "settings/vacation"
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Settings.Vacation.Request.GetQuery.self)
     }
 }
 
@@ -38,12 +46,35 @@ extension GoogleGmailContracts.API.Users.Settings.Vacation.Replace: HTTP.Operati
         "gmail/v1/users"
         \.userId
         "settings/vacation"
+        HTTP.Query.form(GoogleGmailContracts.API.Users.Settings.Vacation.Request.ReplaceQuery.self)
         HTTP.Body.json(GoogleGmailContracts.API.Users.Settings.Vacation.Request.Replace.self)
     }
 }
 
 extension GoogleGmailContracts.API.Users.Settings.Vacation {
     public enum Request {}
+}
+
+extension GoogleGmailContracts.API.Users.Settings.Vacation.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleGmailContracts.API.Users.Settings.Vacation.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ReplaceQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleGmailContracts.API.Users.Settings.Vacation.Request {

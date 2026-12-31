@@ -105,7 +105,7 @@ extension GoogleGmailContracts.API.Resumable.Users.Messages.Send {
 }
 
 extension GoogleGmailContracts.API.Resumable.Users.Messages.Send.RequestValues {
-    public struct CallAsFunctionHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CallAsFunctionHeaders: Hashable, HTTP.Header.Record {
         public var contentRange: String?
 
         public init(contentRange: String? = nil) {
@@ -115,7 +115,7 @@ extension GoogleGmailContracts.API.Resumable.Users.Messages.Send.RequestValues {
 }
 
 extension GoogleGmailContracts.API.Resumable.Users.Messages.Send.RequestValues {
-    public struct SendHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SendHeaders: Hashable, HTTP.Header.Record {
         public var contentRange: String?
 
         public init(contentRange: String? = nil) {
@@ -129,7 +129,7 @@ extension GoogleGmailContracts.API.Resumable.Users.Messages.Send {
 }
 
 extension GoogleGmailContracts.API.Resumable.Users.Messages.Send.Reply {
-    public struct CallAsFunctionHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CallAsFunctionHeaders: Hashable, HTTP.Header.Record {
         public var range: String?
 
         public init(range: String? = nil) {
@@ -147,7 +147,7 @@ extension GoogleGmailContracts.API.Resumable.Users.Messages.Send.Reply {
 }
 
 extension GoogleGmailContracts.API.Resumable.Users.Messages.Send.Reply {
-    public struct SendHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SendHeaders: Hashable, HTTP.Header.Record {
         public var range: String?
 
         public init(range: String? = nil) {

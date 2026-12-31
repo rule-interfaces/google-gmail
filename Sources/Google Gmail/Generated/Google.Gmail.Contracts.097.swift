@@ -13,8 +13,12 @@ extension Google.Gmail.Path.User.Settings {
 }
 
 extension Google.Gmail.Path.User.Settings.ForwardingAddress {
-    public func get() async throws(Google.Gmail.Failure) -> Google.Gmail.ForwardingAddress {
-        try await self.contract.users.settings.forwardingAddresses.get(userId: self.userId, forwardingEmail: self.forwardingEmail)
+    public func get(fields: String? = nil) async throws(Google.Gmail.Failure) -> Google.Gmail.ForwardingAddress {
+        try await self.contract.users.settings.forwardingAddresses.get(
+            userId: self.userId,
+            forwardingEmail: self.forwardingEmail,
+            GoogleGmailContracts.API.Users.Settings.ForwardingAddresses.Request.GetQuery(fields: fields)
+        )
     }
 
     public func delete() async throws(Google.Gmail.Failure) { try await self.contract.users.settings.forwardingAddresses.delete(userId: self.userId, forwardingEmail: self.forwardingEmail) }
