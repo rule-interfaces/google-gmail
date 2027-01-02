@@ -16,7 +16,7 @@
     extension `Google.Gmail Client Tests` {
         static let mail = "To: friend@example.com\r\nSubject: Hi\r\n\r\nHello>?"
 
-        static var bytes: [Byte] { mail.utf8.map(Byte.init(bitPattern:)) }
+        static var bytes: [Byte] { [Byte](utf8: mail) }
 
         static func sent(
             _ send: (Google.Gmail.Path) async throws -> Google.Gmail.Message
@@ -25,7 +25,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: .ok, headers: [], content: #"{"id":"1"}"#.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"id":"1"}"#))
             }
             let client = try Google.Gmail.client(access: try IETF.RFC.`6750`.Bearer(token: "invented"), over: network)
 
@@ -40,7 +40,7 @@
         }
 
         static func text(_ request: HTTP.Router.Request) -> String {
-            String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+            String(decoding: request.content ?? [], as: UTF8.self)
         }
 
         @Test

@@ -8,12 +8,12 @@ import Testing
 @Suite struct `Google.Gmail.Values Tests` {}
 
 extension `Google.Gmail.Values Tests` {
-    static let marked: [Byte] = [0xFB, 0xEF, 0xFF].map { Byte(bitPattern: $0) }
+    static let marked: [Byte] = [Byte](bitPatterns: [0xFB, 0xEF, 0xFF])
 
     static func answering(_ body: String) -> Google.Gmail.Path {
         Google.Gmail.Path(
             Google.Gmail.API(sending: { _ in
-                HTTP.Router.Response(status: .ok, headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+                HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: body))
             })
         )
     }
@@ -34,7 +34,7 @@ extension `Google.Gmail.Values Tests` {
     func `an attachment is read without padding`() async throws {
         let body = try await Self.answering(#"{"size": 2, "data": "-_8"}"#).user("me").message("m").attachment("a").get()
 
-        #expect(body.data == .init(bytes: [0xFB, 0xFF].map { Byte(bitPattern: $0) }))
+        #expect(body.data == .init(bytes: [Byte](bitPatterns: [0xFB, 0xFF])))
     }
 
     @Test
